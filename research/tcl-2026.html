@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>面板供给收缩，大尺寸化延续——TCL 科技（000100）深度报告</title>
+<style>
+@page{ size:A4; margin:0; }
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{
+  font-family:"SimSun","宋体",serif; font-size:9pt; line-height:1.72; color:#1A1A1A;
+  background:#E9E9E9; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.page{
+  width:210mm; height:297mm; background:#fff; margin:0 auto; position:relative;
+  padding:18mm 18mm 15mm; page-break-after:always; overflow:hidden;
+}
+.page:last-child{ page-break-after:auto; }
+
+.rh{
+  position:absolute; top:8mm; left:18mm; right:18mm; display:flex; justify-content:space-between;
+  font-size:7.2pt; color:#666; border-bottom:.5pt solid #999; padding-bottom:1.5mm; letter-spacing:.2px;
+}
+.rf{
+  position:absolute; bottom:7mm; left:18mm; right:18mm; display:flex; justify-content:space-between;
+  font-size:6.8pt; color:#777; border-top:.5pt solid #CCC; padding-top:1.3mm;
+}
+
+p{ text-indent:2em; text-align:justify; text-justify:inter-ideograph; margin-bottom:1.6mm; }
+.ni{ text-indent:0; }
+b{ font-weight:700; }
+
+h2{
+  font-family:"SimHei","黑体",sans-serif; font-size:11.4pt; font-weight:700; color:#111;
+  margin:4.6mm 0 2.4mm; padding-bottom:1.3mm; border-bottom:1pt solid #1F3B4D;
+}
+h3{
+  font-family:"SimHei","黑体",sans-serif; font-size:9.6pt; font-weight:700; color:#111;
+  margin:3.2mm 0 1.2mm;
+}
+h4{
+  font-family:"SimHei","黑体",sans-serif; font-size:9pt; font-weight:700; color:#111;
+  margin:0 0 1.8mm;
+}
+
+table.t{ width:100%; border-collapse:collapse; font-size:7.8pt; margin:1mm 0 1.2mm; }
+table.t th{ background:#F7F7F7; border:none; border-top:1pt solid #333; border-bottom:.6pt solid #333; padding:1.2mm 1.3mm; font-weight:700; text-align:center; }
+table.t td{ border:none; border-bottom:.4pt solid #DDD; padding:1.05mm 1.3mm; text-align:center; }
+table.t td.l{ text-align:left; }
+table.t tr.tot td{ font-weight:700; background:#FAFAFA; border-top:.6pt solid #999; }
+
+.tcap{ font-size:8pt; font-weight:700; margin:2.4mm 0 .9mm; text-indent:0; }
+.scap{ font-size:6.9pt; color:#666; margin:.6mm 0 2mm; text-indent:0; line-height:1.55; }
+
+.chart{ margin:1mm 0 0; }
+.chart svg{ width:100%; height:auto; display:block; }
+
+/* ---------- page 1 ---------- */
+.p1-kicker{ font-size:8pt; color:#666; letter-spacing:.6px; margin-top:3mm; }
+.p1-title{ font-family:"SimSun","宋体",serif; font-size:23pt; font-weight:700; line-height:1.28; margin-top:2.6mm; letter-spacing:.5px; }
+.p1-sub{ font-size:10.2pt; color:#333; margin-top:2.4mm; line-height:1.6; }
+.p1-rate{ margin-top:3mm; font-size:9pt; }
+.p1-rate b{ color:#C00000; font-size:9.8pt; letter-spacing:0; }
+.p1-rule{ border-top:1pt solid #1F3B4D; margin:3.4mm 0 0; }
+
+.p1-body{ display:grid; grid-template-columns:1fr 45mm; gap:6mm; margin-top:3.6mm; }
+.pts p{ text-indent:0; padding-left:4.4mm; position:relative; margin-bottom:2mm; font-size:8.8pt; line-height:1.74; }
+.pts p::before{ content:"■"; position:absolute; left:0; top:.2mm; font-size:5.2pt; color:#333; }
+.risk-line{ margin-top:2.6mm; padding-top:2mm; border-top:.5pt solid #CCC; font-size:8pt; text-indent:0; color:#333; }
+.risk-line b{ color:#111; }
+
+.side-box{ border:none; border-top:.8pt solid #333; padding:1.3mm 0 0; margin-bottom:4.2mm; }
+.side-box h5{ font-family:"SimHei","黑体",sans-serif; font-size:7.6pt; font-weight:700; color:#111; padding-bottom:0; border-bottom:none; margin-bottom:1.1mm; }
+table.side{ width:100%; border-collapse:collapse; font-size:7.2pt; }
+table.side td{ padding:.75mm 0; border:none; }
+table.side td.k{ color:#555; }
+table.side td.v{ text-align:right; font-family:"Times New Roman",Georgia,serif; font-weight:700; color:#111; }
+.side-author{ font-size:7.4pt; line-height:1.75; color:#333; }
+.side-author .nm{ font-family:"SimHei","黑体",sans-serif; font-size:8.4pt; font-weight:700; color:#111; margin-bottom:.6mm; }
+.p1-date{ margin-top:3mm; font-size:7.6pt; color:#555; text-indent:0; }
+
+/* ---------- catalog ---------- */
+.cat{ margin-top:1mm; }
+.cat li{ list-style:none; display:flex; align-items:baseline; line-height:2.1; }
+.cat li.l1{ font-family:"SimHei","黑体",sans-serif; font-weight:700; font-size:9.4pt; margin-top:1.4mm; }
+.cat li.l2{ padding-left:6mm; font-size:8.8pt; }
+.cat .dots{ flex:1; border-bottom:1px dotted #AAA; margin:0 2mm; position:relative; top:-1.2mm; }
+.cat .pg{ font-family:"Times New Roman",Georgia,serif; }
+.figcat{ display:grid; grid-template-columns:1fr 1fr; gap:0 8mm; margin-top:.6mm; }
+.figcat li{ list-style:none; display:flex; align-items:baseline; font-size:7.8pt; line-height:2.0; }
+.figcat .dots{ flex:1; border-bottom:1px dotted #AAA; margin:0 1.4mm; position:relative; top:-1.1mm; }
+.figcat .pg{ font-family:"Times New Roman",Georgia,serif; }
+
+.toc-head{ text-align:center; font-family:"SimHei","黑体",sans-serif; font-size:14pt; font-weight:700; letter-spacing:2px; color:#111; margin-top:2.6mm; }
+.toc-sub{ text-align:center; font-size:7pt; letter-spacing:2.8px; color:#888; margin-top:.5mm; }
+.toc-h2{ font-family:"SimHei","黑体",sans-serif; font-size:10pt; font-weight:700; color:#111; margin:6.4mm 0 1.6mm; padding-bottom:1.1mm; border-bottom:.6pt solid #333; }
+
+table.t tr.grp td{ background:#F7F7F7; font-weight:700; text-align:left; color:#111; padding:.55mm 1.3mm; font-size:7.4pt; }
+
+/* ---------- financial statements ---------- */
+.fs-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0 7mm; margin-top:1.6mm; }
+table.fs{ width:100%; border-collapse:collapse; font-size:7.1pt; }
+table.fs th{ background:#F7F7F7; border:none; border-top:.8pt solid #333; border-bottom:.5pt solid #333; padding:.7mm .8mm; font-weight:700; text-align:center; }
+table.fs td{ border:none; border-bottom:.3pt solid #E5E5E5; padding:.55mm .8mm; text-align:right; font-family:"Times New Roman",Georgia,serif; }
+table.fs td.l{ text-align:left; font-family:"SimSun","宋体",serif; }
+table.fs tr.tot td{ font-weight:700; background:#FAFAFA; border-top:.5pt solid #999; }
+table.fs tr.grp td{ background:#F7F7F7; font-weight:700; text-align:left; color:#111; font-family:"SimHei","黑体",sans-serif; }
+
+.small-note{ font-size:7.2pt; color:#666; line-height:1.6; text-indent:0; }
+.disc{ font-size:7.3pt; color:#333; line-height:1.72; text-indent:2em; }
+.disc-h{ font-family:"SimHei","黑体",sans-serif; font-size:9.6pt; font-weight:700; color:#1A1A1A; margin:3.4mm 0 1.2mm; }
+.back{ position:fixed; top:14px; right:16px; z-index:9; font-family:"Microsoft YaHei",sans-serif; font-size:12px; color:#1F3B4D; background:#fff; border:1px solid #CFD8DC; border-radius:2px; padding:5px 10px; text-decoration:none; letter-spacing:.5px; }
+.back:hover{ border-color:#1F3B4D; }
+@media print{ .back{ display:none; } }
+</style>
+</head>
+<body>
+
+<a class="back" href="/cv/">← 返回简历</a>
+
+<!-- ==================== P1 ==================== -->
+<div class="page">
+  <div class="rh"><span>行业深度研究 · 半导体显示</span><span>TCL 科技（000100）</span></div>
+
+  <div class="p1-kicker">独立研究 · 深度报告</div>
+  <div class="p1-title">面板供给收缩，大尺寸化延续</div>
+  <div class="p1-sub">半导体显示行业深度研究与 TCL 科技（000100）盈利测算</div>
+  <div class="p1-rate">投资评级：<b>买入</b>（首次覆盖）</div>
+  <div class="p1-rule"></div>
+
+  <div class="p1-body">
+    <div>
+      <h4>投资要点</h4>
+      <div class="pts">
+        <p><b>供给端收缩，价格中枢上移。</b>友达拟将 7.5 代电视面板产线出售给半导体晶圆厂，该产线约占全球出货的 2%–3%，预计 2027 年上半年退出；韩厂 LCD 产能已经出清，大陆厂商份额超过七成，前三家合计 67.3%。2026 年上半年全球电视面板出货量同比 −0.3%，出货面积同比 +2.8%，总量偏弱而尺寸继续上移。</p>
+        <p><b>华星盈利领先同业。</b>2026 年前三季度归母净利 50.4 亿元，占上市公司归母的 98.4%；单三季度 17.5 亿元，同期京东方亏损 9.96 亿元。华星新增产能集中在大尺寸，京东方中小尺寸占比更高，存储涨价对其手机、IT 需求的压制更明显。</p>
+        <p><b>光伏亏损压制估值。</b>当前 PE(TTM) 16.0 倍、PB 1.53 倍，约为京东方 PE 的一半。TCL 中环 2026 年上半年归母亏损 32.0 亿元，显示业务的盈利未在估值中充分体现。</p>
+        <p><b>t8 于 2027 年四季度量产。</b>广州 8.6 代印刷 OLED 线总投资约 295 亿元，设计月产能 2.25 万片大板，为全球首条规模化量产的 G8.6 印刷 OLED 线；Omdia 预计五年后其占全球高世代 OLED 产能面积约 12%。</p>
+        <p><b>首次覆盖，给予“买入”评级。</b>预计 2026–2028 年归母净利 58/73/85 亿元，按 2027 年 17.4 倍 PE 给予目标价 5.80 元，较 12 月 2 日收盘价 4.81 元有 20.6% 上行空间。</p>
+      </div>
+      <div class="risk-line"><b>风险提示：</b>面板价格大幅波动，存储涨价持续压制终端需求，光伏减亏不及预期，t8 量产进度延期。</div>
+    </div>
+
+    <aside>
+      <div class="side-box">
+        <h5>关键数据</h5>
+        <table class="side">
+          <tr><td class="k">收盘价（12-02）</td><td class="v">4.81 元</td></tr>
+          <tr><td class="k">目标价</td><td class="v">5.80 元</td></tr>
+          <tr><td class="k">上行空间</td><td class="v">+20.6%</td></tr>
+          <tr><td class="k">总市值</td><td class="v">1,056 亿元</td></tr>
+          <tr><td class="k">总股本</td><td class="v">219.46 亿股</td></tr>
+          <tr><td class="k">52 周区间</td><td class="v">4.05–6.26 元</td></tr>
+          <tr><td class="k">PE（TTM）</td><td class="v">16.0x</td></tr>
+          <tr><td class="k">PB（2025A）</td><td class="v">1.53x</td></tr>
+          <tr><td class="k">ROE（2026E）</td><td class="v">7.8%</td></tr>
+          <tr><td class="k">资产负债率</td><td class="v">66.6%</td></tr>
+        </table>
+      </div>
+      <div class="side-box">
+        <h5>作者</h5>
+        <div class="side-author">
+          <div class="nm">吴乾军</div>
+          数量经济学硕士<br>
+          东北财经大学<br>
+          13359772695<br>
+          JoakimStarr@foxmail.com
+        </div>
+      </div>
+      <div class="side-box">
+        <h5>报告信息</h5>
+        <div class="side-author">
+          数据截至：2026-12-02<br>
+          行业：半导体显示<br>
+          评级：买入（首次）<br>
+          性质：个人独立研究
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="tcap" style="margin-top:4mm">盈利预测与估值</div>
+  <table class="t">
+    <tr><th style="width:30%">指标</th><th>2025A</th><th>2026E</th><th>2027E</th><th>2028E</th></tr>
+    <tr><td class="l">营业收入（亿元）</td><td>1,840.6</td><td>1,890</td><td>1,990</td><td>2,070</td></tr>
+    <tr><td class="l">归母净利润（亿元）</td><td>45.2</td><td>58</td><td>73</td><td>85</td></tr>
+    <tr><td class="l">EPS（元，摊薄）</td><td>0.21</td><td>0.26</td><td>0.33</td><td>0.39</td></tr>
+    <tr><td class="l">PE（x）</td><td>23.4</td><td>18.2</td><td>14.5</td><td>12.4</td></tr>
+    <tr><td class="l">PB（x）</td><td>1.53</td><td>1.43</td><td>1.31</td><td>1.21</td></tr>
+  </table>
+  <div class="scap">注：EPS 按总股本 219.46 亿股摊薄，PE 按 2026 年 12 月 2 日收盘价 4.81 元计算。资料来源：公司年报，作者测算。</div>
+
+  <div class="p1-date">2026 年 12 月 2 日　｜　本报告为个人独立研究，全部数据来自公开渠道，不构成投资建议。</div>
+
+  <div class="rf"><span>本报告为个人独立研究，不构成投资建议</span><span>1 / 10</span></div>
+</div>
+
+<!-- ==================== P2 目录 ==================== -->
+<div class="page">
+  <div class="rh"><span>行业深度研究 · 半导体显示</span><span>TCL 科技（000100）</span></div>
+
+  <div class="toc-head">目　录</div>
+
+  <ul class="cat">
+    <li class="l1"><span>1. 行业：供给收缩与需求分化</span><span class="dots"></span><span class="pg">3</span></li>
+    <li class="l2"><span>1.1 需求：总量偏弱，面积增长</span><span class="dots"></span><span class="pg">3</span></li>
+    <li class="l2"><span>1.2 供给：产能退出</span><span class="dots"></span><span class="pg">3</span></li>
+    <li class="l2"><span>1.3 价格与成本：大尺寸领涨</span><span class="dots"></span><span class="pg">3</span></li>
+    <li class="l1"><span>2. 竞争格局：份额趋同，盈利分化</span><span class="dots"></span><span class="pg">4</span></li>
+    <li class="l2"><span>2.1 三强份额与集中度</span><span class="dots"></span><span class="pg">4</span></li>
+    <li class="l2"><span>2.2 产品结构决定利润</span><span class="dots"></span><span class="pg">4</span></li>
+    <li class="l1"><span>3. 公司：显示业务主导利润</span><span class="dots"></span><span class="pg">5</span></li>
+    <li class="l2"><span>3.1 分部构成</span><span class="dots"></span><span class="pg">5</span></li>
+    <li class="l2"><span>3.2 2026 年前三季度：显示贡献 98% 的利润</span><span class="dots"></span><span class="pg">5</span></li>
+    <li class="l2"><span>3.3 t8：2027 年后的产能增量</span><span class="dots"></span><span class="pg">5</span></li>
+    <li class="l1"><span>4. 盈利预测：分业务测算</span><span class="dots"></span><span class="pg">6</span></li>
+    <li class="l2"><span>4.1 关键假设</span><span class="dots"></span><span class="pg">6</span></li>
+    <li class="l2"><span>4.2 分业务拆分</span><span class="dots"></span><span class="pg">6</span></li>
+    <li class="l2"><span>4.3 分年度测算</span><span class="dots"></span><span class="pg">6</span></li>
+    <li class="l1"><span>5. 估值与目标价</span><span class="dots"></span><span class="pg">7</span></li>
+    <li class="l2"><span>5.1 可比公司与目标价</span><span class="dots"></span><span class="pg">7</span></li>
+    <li class="l2"><span>5.2 情景与敏感性</span><span class="dots"></span><span class="pg">7</span></li>
+    <li class="l1"><span>6. 风险提示与跟踪指标</span><span class="dots"></span><span class="pg">8</span></li>
+    <li class="l2"><span>6.1 主要风险</span><span class="dots"></span><span class="pg">8</span></li>
+    <li class="l2"><span>6.2 跟踪指标</span><span class="dots"></span><span class="pg">8</span></li>
+    <li class="l2"><span>6.3 结论</span><span class="dots"></span><span class="pg">8</span></li>
+    <li class="l1"><span>附：财务预测摘要</span><span class="dots"></span><span class="pg">9</span></li>
+    <li class="l1"><span>评级说明与免责声明</span><span class="dots"></span><span class="pg">10</span></li>
+  </ul>
+
+  <div class="toc-h2">图表目录</div>
+  <ul class="figcat">
+    <li><span>图 1　65 吋 LCD 电视 Open Cell 现金成本</span><span class="dots"></span><span class="pg">3</span></li>
+    <li><span>图 2　2026H1 全球 LCD TV 面板出货份额</span><span class="dots"></span><span class="pg">4</span></li>
+    <li><span>图 3　2026Q3 单季归母净利润对比</span><span class="dots"></span><span class="pg">4</span></li>
+    <li><span>图 4　归母净利润历史与预测</span><span class="dots"></span><span class="pg">6</span></li>
+  </ul>
+  <ul class="figcat" style="margin-top:.4mm">
+    <li><span>表 1　2026 年 11 月 TV 面板报价及 12 月预期</span><span class="dots"></span><span class="pg">3</span></li>
+    <li><span>表 2　TCL 科技主要业务板块及经营情况</span><span class="dots"></span><span class="pg">5</span></li>
+    <li><span>表 3　2026 年前三季度主要经营指标</span><span class="dots"></span><span class="pg">5</span></li>
+    <li><span>表 4　t8 产线关键时间节点</span><span class="dots"></span><span class="pg">5</span></li>
+    <li><span>表 5　分业务盈利预测拆分</span><span class="dots"></span><span class="pg">6</span></li>
+    <li><span>表 6　可比公司估值比较</span><span class="dots"></span><span class="pg">7</span></li>
+    <li><span>表 7　2027 年情景分析</span><span class="dots"></span><span class="pg">7</span></li>
+    <li><span>表 8　2027 年目标价敏感性</span><span class="dots"></span><span class="pg">7</span></li>
+    <li><span>表 9　关键跟踪指标与判断</span><span class="dots"></span><span class="pg">8</span></li>
+    <li><span>附表　财务预测摘要（三大报表）</span><span class="dots"></span><span class="pg">9</span></li>
+  </ul>
+
+  <div class="rf"><span>本报告为个人独立研究，不构成投资建议</span><span>2 / 10</span></div>
+</div>
+
+<!-- ==================== P3 ==================== -->
+<div class="page">
+  <div class="rh"><span>行业深度研究 · 半导体显示</span><span>TCL 科技（000100）</span></div>
+
+  <h2>1. 行业：供给收缩与需求分化</h2>
+
+  <p>2026 年面板需求总量仍在低位，价格上行主要由供给端推动。产能退出与材料成本上涨同时发生，出货量下滑并未阻断面板厂的利润修复。</p>
+
+  <h3>1.1 需求：总量偏弱，面积增长</h3>
+  <p>2026 年上半年全球电视面板出货量同比下降 0.3%，中国电视销量降至 17 年低点；同期出货面积同比增长 2.8%，75 吋以上、车载与 IT 是主要增量。终端需求偏弱时，品牌厂以更大尺寸、更高分辨率的产品维持单价，面板面积需求保持增长。面板按面积计价，出货面积增长直接对应收入增长。</p>
+
+  <h3>1.2 供给：产能退出</h3>
+  <p>友达计划将 7.5 代电视面板产线出售给半导体晶圆厂，该产线约占全球电视面板出货的 2%–3%，预计 2027 年上半年退出；韩厂 LCD 产能此前已经出清，大陆厂商合计份额超过七成，三强合计 67.3%。行业竞争重心由扩产转向稼动率管理。</p>
+  <p>过去几轮周期中，面板厂在价格上行时扩产、下行时维持产能，行业反复出现亏损。高世代线单线投资已达数百亿元，二线厂商缺乏扩产能力，头部厂商的扩产节奏也在放缓。供给弹性下降后，价格底部较上一轮周期抬升。</p>
+
+  <h3>1.3 价格与成本：大尺寸领涨</h3>
+  <div class="tcap">表 1：2026 年 11 月 TV 面板报价及 12 月预期</div>
+  <table class="t">
+    <tr><th style="width:16%">尺寸</th><th>11 月报价</th><th>12 月预期</th><th style="width:44%">变化的原因</th></tr>
+    <tr><td class="l">32 吋</td><td>34 美元</td><td>持平</td><td class="l">需求最弱，品牌厂先砍小尺寸订单</td></tr>
+    <tr><td class="l">43 吋</td><td>65 美元</td><td>持平</td><td class="l">库存偏高，价格缺乏弹性</td></tr>
+    <tr><td class="l">85 吋</td><td>316 美元</td><td>+5 美元</td><td class="l">供给集中，整机厂备货意愿强</td></tr>
+  </table>
+  <div class="scap">资料来源：2026 年 11 月公开行业报价，12 月为机构预测值，作者整理。</div>
+
+  <p>2026 年 3 月以来主流尺寸价格全面上涨。11 月 85 吋报价 316 美元，12 月预计再涨 5 美元；32 吋和 43 吋持平。大尺寸产线集中于少数厂商，议价能力较强；小尺寸产线分散，价格对订单变化更为敏感。</p>
+
+  <div class="tcap">图 1：65 吋 LCD 电视 Open Cell 现金成本（美元/片）</div>
+  <div class="chart">
+    <svg viewBox="0 0 470 205" style="width:68%;margin:0 auto" role="img" aria-label="65英寸面板现金成本">
+      <line x1="66" y1="172" x2="445" y2="172" stroke="#999" stroke-width=".8"/>
+      <line x1="66" y1="65" x2="66" y2="172" stroke="#999" stroke-width=".8"/>
+      <line x1="66" y1="136.3" x2="445" y2="136.3" stroke="#E3E3E3" stroke-width=".8"/>
+      <line x1="66" y1="100.7" x2="445" y2="100.7" stroke="#E3E3E3" stroke-width=".8"/>
+      <rect x="104" y="129.2" width="62" height="42.8" fill="#2E5C7A"/>
+      <rect x="224" y="112.2" width="62" height="59.8" fill="#2E5C7A"/>
+      <rect x="344" y="84.2" width="62" height="87.8" fill="#2E5C7A"/>
+      <g font-size="8.5" font-family="Times New Roman" fill="#777" text-anchor="end">
+        <text x="60" y="175">100</text>
+        <text x="60" y="139.3">110</text>
+        <text x="60" y="103.7">120</text>
+        <text x="60" y="68">130</text>
+      </g>
+      <text x="135" y="123" text-anchor="middle" font-size="11" font-family="Times New Roman" fill="#333">112.0</text>
+      <text x="255" y="106" text-anchor="middle" font-size="11" font-family="Times New Roman" fill="#333">116.8</text>
+      <text x="375" y="78" text-anchor="middle" font-size="11" font-family="Times New Roman" fill="#333">124.6</text>
+      <text x="135" y="188" text-anchor="middle" font-size="10.5" fill="#555">2025</text>
+      <text x="255" y="188" text-anchor="middle" font-size="10.5" fill="#555">2026</text>
+      <text x="375" y="188" text-anchor="middle" font-size="10.5" fill="#555">2027</text>
+    </svg>
+  </div>
+  <div class="scap">资料来源：Omdia，作者整理。</div>
+
+  <p>Omdia 的模型显示，65 吋 LCD 电视 Open Cell（10.5 代线）现金成本将由 2025 年的 112.0 美元升至 2026 年的 116.8 美元、2027 年的 124.6 美元。玻璃、偏光片、驱动 IC 等材料同期涨价，成本线随之上移。</p>
+
+  <div class="rf"><span>本报告为个人独立研究，不构成投资建议</span><span>3 / 10</span></div>
+</div>
+
+<!-- ==================== P3 ==================== -->
+<div class="page">
+  <div class="rh"><span>行业深度研究 · 半导体显示</span><span>TCL 科技（000100）</span></div>
+
+  <h2>2. 竞争格局：份额趋同，盈利分化</h2>
+
+  <p>大陆厂商已占全球电视面板七成份额，前三家合计 67.3%，其余份额分散在惠科、群创、友达等厂商。份额差距收窄，头部公司的盈利差异更多来自产品结构。</p>
+
+  <h3>2.1 三强份额与集中度</h3>
+  <p>2026 年上半年，京东方出货 3,240 万片、份额 27.0%，位列第一；TCL 华星 2,950 万片、24.5%，同比提升 1.6 个百分点；惠科 1,900 万片、15.8%，同比增长 8.5%。三季度全球出货量同比下降 6.4%，大陆厂商合计份额仍有 71%，华星出货 1,473 万片，环比增长 2.2%。</p>
+
+  <div class="tcap">图 2：2026 年上半年全球 LCD TV 面板出货量份额</div>
+  <div class="chart">
+    <svg viewBox="0 0 540 190" style="width:88%;margin:0 auto" role="img" aria-label="2026上半年TV面板份额">
+      <g font-size="9.5" fill="#333">
+        <text x="0" y="44">京东方</text>
+        <text x="0" y="84">TCL 华星</text>
+        <text x="0" y="124">惠科 HKC</text>
+        <text x="0" y="164">其他</text>
+      </g>
+      <rect x="70" y="30" width="304.8" height="22" fill="#B0B0B0"/>
+      <rect x="70" y="70" width="276.6" height="22" fill="#2E5C7A"/>
+      <rect x="70" y="110" width="178.4" height="22" fill="#B0B0B0"/>
+      <rect x="70" y="150" width="369.1" height="22" fill="#D9D9D9"/>
+      <g font-size="10" font-family="Times New Roman" fill="#111">
+        <text x="384" y="45">27.0%</text>
+        <text x="356" y="85">24.5%</text>
+        <text x="258" y="125">15.8%</text>
+        <text x="448" y="165">32.7%</text>
+      </g>
+      <g font-size="7.5" fill="#777">
+        <text x="70" y="182">0%</text>
+        <text x="439" y="182">33%</text>
+      </g>
+    </svg>
+  </div>
+  <div class="scap">资料来源：洛图科技（RUNTO），2026H1 全球 LCD TV 面板出货合计约 1.20 亿片。</div>
+
+  <p>三强份额差距仅几个百分点，且仍在收窄。华星近两年新增产能集中在大尺寸，京东方保留较多中小尺寸产线，需求分化时结构差异被放大。</p>
+
+  <h3>2.2 产品结构决定利润</h3>
+  <p>2026 年前三季度，华星营收 767.3 亿元、归母净利 50.4 亿元；京东方营收 1,518.1 亿元、归母 42.5 亿元。单三季度华星归母 17.5 亿元，京东方亏损 9.96 亿元。华星大尺寸电视面板占比高，85 吋涨价直接增厚利润；京东方中小尺寸占比更高，存储涨价推高整机成本，手机与 IT 需求同时承压。京东方 OLED 产线折旧与研发投入处于高位，三季度政府补助及投资收益的确认节奏也弱于上半年，几项因素叠加，单季利润相差 27 亿元。</p>
+
+  <div class="tcap">图 3：2026 年三季度单季归母净利润对比（亿元）</div>
+  <div class="chart">
+    <svg viewBox="0 0 420 190" style="width:80%;margin:0 auto" role="img" aria-label="2026Q3归母净利对比">
+      <line x1="42" y1="105" x2="398" y2="105" stroke="#777" stroke-width=".8"/>
+      <rect x="86" y="40" width="86" height="65" fill="#2E5C7A"/>
+      <rect x="248" y="105" width="86" height="37" fill="#A94442"/>
+      <text x="129" y="33" text-anchor="middle" font-size="11" font-family="Times New Roman" fill="#2E5C7A">+17.5</text>
+      <text x="291" y="156" text-anchor="middle" font-size="11" font-family="Times New Roman" fill="#A94442">−9.96</text>
+      <text x="129" y="174" text-anchor="middle" font-size="9.5" fill="#333">TCL 华星</text>
+      <text x="291" y="174" text-anchor="middle" font-size="9.5" fill="#333">京东方</text>
+    </svg>
+  </div>
+  <div class="scap">资料来源：公司 2026 年三季报，作者整理。</div>
+
+  <p>华星利润对 85 吋及以上尺寸的价格更敏感，上行期弹性大于同业，价格转跌时回落也更快。</p>
+
+  <p>收入端同样分化。三季度华星营收环比增长 5%，京东方营收同比下降 8.6%；前三季度京东方归母净利 42.5 亿元，同比下降 7.6%，已低于华星的 50.4 亿元。</p>
+
+  <div class="rf"><span>本报告为个人独立研究，不构成投资建议</span><span>4 / 10</span></div>
+</div>
+
+<!-- ==================== P4 ==================== -->
+<div class="page">
+  <div class="rh"><span>行业深度研究 · 半导体显示</span><span>TCL 科技（000100）</span></div>
+
+  <h2>3. 公司：显示业务主导利润</h2>
+
+  <p>TCL 科技的业务分为三块：半导体显示（TCL 华星）、新能源光伏（TCL 中环）和半导体材料（中环领先）。中环领先为中环旗下材料子公司，已并入中环报表，单独列出仅用于观察材料业务增速。合并报表全额计入各子公司损益，再扣除少数股东损益，分部数据与集团归母之间存在差异。</p>
+
+  <h3>3.1 分部构成</h3>
+  <div class="tcap">表 2：TCL 科技主要业务板块及最新经营情况</div>
+  <table class="t">
+    <tr><th style="width:18%">业务</th><th style="width:20%">主体</th><th style="width:26%">最新经营情况</th><th>说明</th></tr>
+    <tr><td class="l">半导体显示</td><td class="l">TCL 华星</td><td>2026Q1–Q3 净利 57.1 亿元</td><td class="l">归母 50.4 亿元，占上市公司归母净利 98.4%</td></tr>
+    <tr><td class="l">新能源光伏</td><td class="l">TCL 中环</td><td>2026H1 归母 −32.0 亿元</td><td class="l">同比收窄 24.5%，硅片非硅成本同比 −13%</td></tr>
+    <tr><td class="l">半导体材料</td><td class="l">中环领先（中环子公司）</td><td>2025 年营收同比 +21.7%</td><td class="l">已并入中环，不单独计入集团利润</td></tr>
+  </table>
+  <div class="scap">资料来源：公司公告，作者整理。</div>
+
+  <p>显示业务盈利改善、光伏仍然亏损、材料业务体量有限，合并利润主要受光伏拖累。</p>
+
+  <h3>3.2 2026 年前三季度：显示贡献 98% 的利润</h3>
+  <div class="tcap">表 3：TCL 科技 2026 年前三季度主要经营指标</div>
+  <table class="t">
+    <tr><th style="width:28%">指标</th><th>2025A</th><th>2026H1</th><th>2026Q1–Q3</th></tr>
+    <tr><td class="l">营业收入（亿元）</td><td>1,840.6</td><td>886.5</td><td>1,387.0</td></tr>
+    <tr><td class="l">营收同比</td><td>+11.7%</td><td>+3.6%</td><td>+2.03%</td></tr>
+    <tr><td class="l">归母净利润（亿元）</td><td>45.2</td><td>38.1</td><td>51.2</td></tr>
+    <tr><td class="l">归母同比</td><td>+188.8%</td><td>+102.2%</td><td>+68.1%</td></tr>
+    <tr><td class="l">经营现金流（亿元）</td><td>440.2</td><td>176.2</td><td>247.9</td></tr>
+    <tr><td class="l">资产负债率</td><td>64.2%</td><td>65.0%</td><td>66.6%</td></tr>
+  </table>
+  <div class="scap">资料来源：公司定期报告，作者整理。</div>
+
+  <p>单三季度公司营收 500.5 亿元，环比增长超过 10%，归母净利 13.1 亿元；华星单季营收 264.6 亿元、环比增长 5%，净利 18.1 亿元（归母 17.5 亿元）。行业出货量同比下降 6.4%，公司营收环比仍在增长，大尺寸产品占比提升。</p>
+
+  <h3>3.3 t8：2027 年后的产能增量</h3>
+  <p>广州第 8.6 代印刷 OLED 产线总投资约 295 亿元，2026 年 10 月底完成核心设备搬入，计划 2027 年四季度量产，设计月产能 2.25 万片大板。这是全球首条规模化量产的 G8.6 印刷 OLED 线，无需精细金属掩膜版。Omdia 预计五年后华星 t8 将占全球高世代 OLED 产能面积约 12%。</p>
+
+  <div class="tcap">表 4：t8 产线关键时间节点</div>
+  <table class="t">
+    <tr><th style="width:18%">时间</th><th style="width:36%">节点</th><th>当前状态</th></tr>
+    <tr><td>2026.10</td><td class="l">核心设备搬入</td><td class="l">已完成，转入安装调试</td></tr>
+    <tr><td>2027H1</td><td class="l">设备联调与良率爬坡</td><td class="l">计划节点，关键在良率</td></tr>
+    <tr><td>2027Q4</td><td class="l">正式量产出货</td><td class="l">计划节点，存在延期可能</td></tr>
+    <tr><td>2028</td><td class="l">产能爬坡，切入中尺寸 OLED 与车载</td><td class="l">取决于量产后的良率表现</td></tr>
+  </table>
+  <div class="scap">资料来源：公司公告、Omdia，作者整理。</div>
+
+  <p>收购华星少数股权后，权益比例升至约 88%，同等利润对应更多归母净利，2027 年归母增速因此高于华星自身利润增速。</p>
+
+  <div class="rf"><span>本报告为个人独立研究，不构成投资建议</span><span>5 / 10</span></div>
+</div>
+
+<!-- ==================== P5 ==================== -->
+<div class="page">
+  <div class="rh"><span>行业深度研究 · 半导体显示</span><span>TCL 科技（000100）</span></div>
+
+  <h2>4. 盈利预测：分业务测算</h2>
+
+  <p>盈利预测按显示与光伏两条业务线分别测算，再按权益比例折算归母。2026 年的利润增量主要来自华星，2027 年叠加光伏减亏，2028 年 t8 量产后开始贡献收入。</p>
+
+  <h3>4.1 关键假设</h3>
+  <p>价格假设：2026 年全年均价同比 +3%，对应下半年大尺寸涨价的部分传导；2027 年 +5%，对应友达 7.5 代线退出后的供给缺口；2028 年回落至 +2%，考虑到 t8 投产带来的新增供给。权益比例按华星 88%、中环 30% 计入归母；其他项 2026 年含一次性投资收益约 10 亿元，2027 年起按 −3 亿元计。</p>
+
+  <h3>4.2 分业务拆分</h3>
+  <div class="tcap">表 5：2026–2028 年分业务盈利预测拆分（单位：亿元）</div>
+  <table class="t">
+    <tr><th style="width:40%">项目</th><th>2026E</th><th>2027E</th><th>2028E</th></tr>
+    <tr class="grp"><td colspan="4">半导体显示（TCL 华星）</td></tr>
+    <tr><td class="l">营业收入</td><td>1,030</td><td>1,100</td><td>1,160</td></tr>
+    <tr><td class="l">归母净利润（88% 权益）</td><td>64</td><td>79</td><td>88</td></tr>
+    <tr class="grp"><td colspan="4">新能源光伏（TCL 中环）</td></tr>
+    <tr><td class="l">归母净利润（30% 权益）</td><td>−16</td><td>−3</td><td>0</td></tr>
+    <tr class="grp"><td colspan="4">集团合计</td></tr>
+    <tr><td class="l">其他业务及总部费用净额</td><td>+10</td><td>−3</td><td>−3</td></tr>
+    <tr><td class="l">营业收入</td><td>1,890</td><td>1,990</td><td>2,070</td></tr>
+    <tr class="tot"><td class="l">归母净利润</td><td>58</td><td>73</td><td>85</td></tr>
+  </table>
+  <div class="scap">注：华星净利 73/90/100 亿元按 88% 权益折算为归母 64/79/88 亿元；中环归母亏损按 30% 权益折算为拖累额；集团营收已考虑内部抵销。资料来源：作者测算。</div>
+
+  <h3>4.3 分年度测算</h3>
+  <div class="tcap">图 4：TCL 科技归母净利润历史与预测（亿元）</div>
+  <div class="chart">
+    <svg viewBox="0 0 540 220" style="width:70%;margin:0 auto" role="img" aria-label="归母净利润预测">
+      <g stroke="#E3E3E3" stroke-width=".8">
+        <line x1="52" y1="176" x2="528" y2="176"/>
+        <line x1="52" y1="124" x2="528" y2="124"/>
+        <line x1="52" y1="72" x2="528" y2="72"/>
+        <line x1="52" y1="20" x2="528" y2="20"/>
+      </g>
+      <g font-size="10" fill="#777" font-family="Times New Roman">
+        <text x="30" y="179">0</text>
+        <text x="22" y="127">30</text>
+        <text x="22" y="75">60</text>
+        <text x="22" y="23">90</text>
+      </g>
+      <rect x="74" y="148.9" width="50" height="27.1" fill="#C9C9C9"/>
+      <rect x="164" y="97.7" width="50" height="78.3" fill="#C9C9C9"/>
+      <rect x="254" y="75.5" width="50" height="100.5" fill="#2E5C7A"/>
+      <rect x="344" y="49.5" width="50" height="126.5" fill="#2E5C7A"/>
+      <rect x="434" y="28.7" width="50" height="147.3" fill="#2E5C7A"/>
+      <g font-size="11" font-family="Times New Roman" fill="#333" text-anchor="middle">
+        <text x="99" y="142">15.6</text>
+        <text x="189" y="91">45.2</text>
+        <text x="279" y="69">58</text>
+        <text x="369" y="43">73</text>
+        <text x="459" y="22">85</text>
+      </g>
+      <g font-size="11" fill="#555" text-anchor="middle">
+        <text x="99" y="192">2024A</text>
+        <text x="189" y="192">2025A</text>
+        <text x="279" y="192">2026E</text>
+        <text x="369" y="192">2027E</text>
+        <text x="459" y="192">2028E</text>
+      </g>
+      <text x="52" y="212" font-size="9.5" fill="#777">归母净利润，单位：亿元</text>
+    </svg>
+  </div>
+  <div class="scap">资料来源：公司年报，2026–2028 年为作者测算。</div>
+
+  <p>2026 年，华星净利 73 亿元、按 88% 权益贡献归母 64 亿元；中环拖累 16 亿元；其他项 +10 亿元，全年归母 58 亿元。前三季度 51.2 亿元，四季度 6.8 亿元，与淡季价格走弱及中环年末计提有关。</p>
+
+  <p>2027 年，友达产线退出叠加厂商控产，价格同比 +5%，华星归母升至 79 亿元；中环拖累收窄至 3 亿元，其他项 −3 亿元，全年归母 73 亿元，同比增量中约一半来自光伏减亏。</p>
+
+  <p>2028 年，华星归母 88 亿元，中环基本盈亏平衡，其他项 −3 亿元，t8 量产后开始贡献收入，全年归母 85 亿元，增速回落至 16.4%。若 2027 年上半年价格提前转跌，全年归母可能回落至 55 亿元。</p>
+
+  <div class="rf"><span>本报告为个人独立研究，不构成投资建议</span><span>6 / 10</span></div>
+</div>
+
+<!-- ==================== P6 ==================== -->
+<div class="page">
+  <div class="rh"><span>行业深度研究 · 半导体显示</span><span>TCL 科技（000100）</span></div>
+
+  <h2>5. 估值与目标价</h2>
+
+  <p>当前 TCL 科技 PE(TTM) 16.0 倍、PB 1.53 倍，京东方 PE(TTM) 30.6 倍。中环仍处亏损，显示业务的盈利未在估值中充分体现。</p>
+
+  <h3>5.1 可比公司与目标价</h3>
+  <div class="tcap">表 6：可比公司估值比较（截至 2026 年 12 月 2 日）</div>
+  <table class="t">
+    <tr><th style="width:26%">公司</th><th>2026Q1–Q3 归母（亿元）</th><th>同比</th><th>PE（TTM）</th><th>PB</th></tr>
+    <tr><td class="l">TCL 科技（000100）</td><td>51.2</td><td>+68.1%</td><td>16.0x</td><td>1.53x</td></tr>
+    <tr><td class="l">京东方 A（000725）</td><td>42.5</td><td>−7.6%</td><td>30.6x</td><td>—</td></tr>
+  </table>
+  <div class="scap">注：PE(TTM) 按 2026 年 12 月 2 日收盘价计算；TCL 科技 TTM 归母 = 2025 年 45.2 + 2026 前三季度 51.2 − 2025 前三季度 30.5 ≈ 65.9 亿元；PB 按 2025 年报归母净资产 690 亿元计算。资料来源：公司公告，作者测算。</div>
+
+  <p>我们预计 2027 年归母净利 73 亿元，给予 17.4 倍 PE，对应目标市值 1,270 亿元、目标价 5.80 元，对应 2027 年 PB 约 1.6 倍，处于近五年估值区间的偏低位置。倍数未取更高，是因为光伏尚未扭亏、t8 尚未量产。</p>
+
+  <p>17.4 倍由公司近五年 PE 中枢 20.5 倍下调 15% 得到，主要考虑光伏亏损与 t8 尚未贡献利润。该倍数高于现价对应的 2027 年 14.5 倍，低于京东方当前 31 倍 TTM 估值，假设偏中性。</p>
+
+  <h3>5.2 情景与敏感性</h3>
+  <div class="tcap">表 7：2027 年情景分析</div>
+  <table class="t">
+    <tr><th style="width:11%">情景</th><th>核心假设</th><th>归母（亿元）</th><th>目标 PE</th><th>目标价（元）</th><th>空间</th></tr>
+    <tr><td>乐观</td><td class="l">面板涨价超预期，中环基本扭亏</td><td>85</td><td>18.0x</td><td>6.97</td><td>+44.9%</td></tr>
+    <tr><td>中性</td><td class="l">价格温和上行，中环减亏至 −10 亿</td><td>73</td><td>17.4x</td><td>5.80</td><td>+20.6%</td></tr>
+    <tr><td>悲观</td><td class="l">价格 2027H1 转跌，光伏亏损扩大</td><td>55</td><td>15.0x</td><td>3.76</td><td>−21.8%</td></tr>
+  </table>
+  <div class="scap">资料来源：作者测算。</div>
+
+  <div class="tcap">表 8：2027 年目标价敏感性（华星净利 × 中环亏损，元）</div>
+  <table class="t">
+    <tr><th style="width:30%">华星净利 \ 中环亏损</th><th>−20 亿元</th><th>−10 亿元</th><th>0</th></tr>
+    <tr><td class="l">80 亿元</td><td>4.87</td><td>5.11</td><td>5.34</td></tr>
+    <tr><td class="l">90 亿元</td><td>5.57</td><td>5.80</td><td>6.04</td></tr>
+    <tr><td class="l">100 亿元</td><td>6.26</td><td>6.50</td><td>6.74</td></tr>
+  </table>
+  <div class="scap">注：按华星 88% 权益、中环 30% 权益、其他业务及总部费用 −3 亿元、17.4 倍 PE 测算；未考虑 t8 量产后的增量贡献。资料来源：作者测算。</div>
+
+  <p>现价对应 2027 年约 14.5 倍 PE，低于京东方当前 TTM 估值，也低于公司近五年中枢。中性情景目标价 5.80 元；若价格提前转跌、光伏亏损扩大，悲观情景目标价 3.76 元，对应 21.8% 下行空间。情景区间较宽，面板价格方向是影响结论的主要变量。</p>
+
+  <div class="rf"><span>本报告为个人独立研究，不构成投资建议</span><span>7 / 10</span></div>
+</div>
+
+<!-- ==================== P7 ==================== -->
+<div class="page">
+  <div class="rh"><span>行业深度研究 · 半导体显示</span><span>TCL 科技（000100）</span></div>
+
+  <h2>6. 风险提示与跟踪指标</h2>
+
+  <h3>6.1 主要风险</h3>
+  <p>面板价格回落是主要风险。2027 年上半年为需求淡季，若厂商为争夺份额提前降价，华星盈利弹性将快速收窄，对应敏感性表中的悲观情景。</p>
+
+  <p>存储涨价仍在延续。存储短缺推高整机成本，若持续至 2027 年，电视与手机出货可能进一步下修，进而压制面板需求。2026 年下半年已出现整机厂放缓备货的情况。</p>
+
+  <p>光伏减亏节奏存在不确定性。TCL 中环仍处行业底部，若硅片价格战延续、组件盈利不及预期，减亏将慢于假设，2027 年归母净利 73 亿元的预测存在下修可能。敏感性表显示，中环亏损每增加 10 亿元，目标价约下调 0.24 元。</p>
+
+  <p>t8 是全球第一次规模化印刷 OLED 量产，良率爬坡和设备调试都有不确定性；295 亿元投资带来的折旧压力，会在 2028 年以后释放。此外，2026 年三季度资产负债率 66.6%，比上年底上升 2.4 个百分点，高世代线和 OLED 的投入还会继续占用现金流；面板和整机出口占比不低，关税与汇率波动也会影响海外收入和毛利。</p>
+
+  <h3>6.2 跟踪指标</h3>
+  <div class="tcap">表 9：关键跟踪指标与判断</div>
+  <table class="t">
+    <tr><th style="width:16%">指标</th><th style="width:40%">观察什么</th><th style="width:14%">时间窗口</th><th>我们的判断</th></tr>
+    <tr><td class="l">面板价格</td><td class="l">85 吋 TV 面板报价能否站稳 320 美元以上</td><td>2027Q1</td><td class="l">供给收缩叠加成本支撑，概率偏高</td></tr>
+    <tr><td class="l">出货面积</td><td class="l">全球 TV 面板出货面积同比能否维持 2% 以上</td><td>每季度</td><td class="l">面积增长支撑价格中枢</td></tr>
+    <tr><td class="l">行业稼动率</td><td class="l">大陆前三大面板厂稼动率是否维持 80% 以上</td><td>月度</td><td class="l">高于 85% 时供给偏紧</td></tr>
+    <tr><td class="l">品牌库存</td><td class="l">整机厂面板库存周数是否低于 6 周</td><td>月度</td><td class="l">低于 6 周时补库需求上升</td></tr>
+    <tr><td class="l">中环减亏</td><td class="l">单季归母亏损能否收窄至 5 亿元以内</td><td>2027H1</td><td class="l">硅片价格企稳，减亏延续</td></tr>
+    <tr><td class="l">t8 进度</td><td class="l">设备调试与良率爬坡是否按计划推进</td><td>2027Q2–Q3</td><td class="l">首次规模化量产，存在延期风险</td></tr>
+  </table>
+  <div class="scap">资料来源：作者整理。</div>
+
+  <h3>6.3 结论</h3>
+  <p>按 2027 年归母净利 73 亿元、17.4 倍 PE 计算，目标价 5.80 元，较现价有 20.6% 上行空间。这一结论建立在供给收缩下大尺寸面板价格维持韧性的前提上，中环减亏的节奏同样影响最终利润。</p>
+
+  <h3>数据来源</h3>
+  <p class="ni" style="font-size:7.6pt;line-height:1.8;color:#333">
+    公司公告：TCL 科技 2025 年年度报告、2026 年半年度报告、2026 年第三季度报告；TCL 中环 2026 年半年度报告；京东方 A 2026 年第三季度报告。<br>
+    行业数据：洛图科技（RUNTO）2026 年上半年全球液晶 TV 面板市场追踪及 10 月出货数据；Omdia 面板成本模型与高世代 OLED 产能预测；群智咨询 2026 年 11 月下旬 TV 面板观点；公开报道的 11 月面板报价与 12 月涨价预期。<br>
+    行情数据：2026 年 12 月 2 日收盘价、总市值、PE(TTM) 等来自公开行情接口。<br>
+    测算说明：2026–2028 年盈利预测、情景分析与敏感性表为作者基于上述公开数据独立测算，不代表公司指引。
+  </p>
+
+  <div class="rf"><span>本报告为个人独立研究，不构成投资建议</span><span>8 / 10</span></div>
+</div>
+
+<!-- ==================== P9 财务预测摘要 ==================== -->
+<div class="page">
+  <div class="rh"><span>行业深度研究 · 半导体显示</span><span>TCL 科技（000100）</span></div>
+
+  <h2>附：财务预测摘要</h2>
+  <p class="ni" style="font-size:7.4pt;color:#555;margin-bottom:1mm">单位：人民币亿元；2025A 为公司年报口径，2026E–2028E 为作者测算。EPS 按总股本 219.46 亿股摊薄。</p>
+
+  <div class="fs-grid">
+    <div>
+      <div class="tcap" style="margin-top:1mm">利润表</div>
+      <table class="fs">
+        <tr><th style="width:36%">项目</th><th>2025A</th><th>2026E</th><th>2027E</th><th>2028E</th></tr>
+        <tr><td class="l">营业收入</td><td>1,840.6</td><td>1,890.0</td><td>1,990.0</td><td>2,070.0</td></tr>
+        <tr><td class="l">营业成本</td><td>1,597.6</td><td>1,619.7</td><td>1,685.5</td><td>1,740.9</td></tr>
+        <tr><td class="l">税金及附加</td><td>22.1</td><td>22.7</td><td>23.9</td><td>24.8</td></tr>
+        <tr><td class="l">销售费用</td><td>55.2</td><td>56.7</td><td>59.7</td><td>62.1</td></tr>
+        <tr><td class="l">管理费用</td><td>40.5</td><td>41.6</td><td>43.8</td><td>45.5</td></tr>
+        <tr><td class="l">研发费用</td><td>101.2</td><td>104.0</td><td>109.5</td><td>113.9</td></tr>
+        <tr><td class="l">财务费用</td><td>33.1</td><td>34.0</td><td>35.8</td><td>37.3</td></tr>
+        <tr><td class="l">其他收益及投资收益净额</td><td>45.1</td><td>39.7</td><td>44.7</td><td>50.5</td></tr>
+        <tr><td class="l">减值损失</td><td>−21.0</td><td>−13.0</td><td>−6.0</td><td>−1.0</td></tr>
+        <tr class="tot"><td class="l">营业利润</td><td>15.0</td><td>38.0</td><td>70.5</td><td>95.0</td></tr>
+        <tr><td class="l">利润总额</td><td>13.0</td><td>36.0</td><td>68.5</td><td>93.0</td></tr>
+        <tr><td class="l">所得税</td><td>0.7</td><td>3.0</td><td>6.5</td><td>9.0</td></tr>
+        <tr><td class="l">净利润</td><td>12.3</td><td>33.0</td><td>62.0</td><td>84.0</td></tr>
+        <tr><td class="l">少数股东损益</td><td>−32.9</td><td>−25.0</td><td>−11.0</td><td>−1.0</td></tr>
+        <tr class="tot"><td class="l">归母净利润</td><td>45.2</td><td>58.0</td><td>73.0</td><td>85.0</td></tr>
+        <tr><td class="l">EBITDA</td><td>296.1</td><td>325.0</td><td>364.3</td><td>395.3</td></tr>
+        <tr><td class="l">EPS（元）</td><td>0.21</td><td>0.26</td><td>0.33</td><td>0.39</td></tr>
+      </table>
+
+      <div class="tcap" style="margin-top:4mm">现金流量表</div>
+      <table class="fs">
+        <tr><th style="width:36%">项目</th><th>2025A</th><th>2026E</th><th>2027E</th><th>2028E</th></tr>
+        <tr><td class="l">经营活动现金流</td><td>440.2</td><td>420.0</td><td>480.0</td><td>520.0</td></tr>
+        <tr><td class="l">投资活动现金流</td><td>−350.0</td><td>−380.0</td><td>−300.0</td><td>−280.0</td></tr>
+        <tr><td class="l">筹资活动现金流</td><td>−60.0</td><td>−30.0</td><td>−150.0</td><td>−200.0</td></tr>
+        <tr class="tot"><td class="l">现金净增加额</td><td>30.2</td><td>10.0</td><td>30.0</td><td>40.0</td></tr>
+        <tr><td class="l">期末现金及等价物</td><td>510.0</td><td>520.0</td><td>550.0</td><td>590.0</td></tr>
+      </table>
+    </div>
+
+    <div>
+      <div class="tcap" style="margin-top:1mm">资产负债表</div>
+      <table class="fs">
+        <tr><th style="width:36%">项目</th><th>2025A</th><th>2026E</th><th>2027E</th><th>2028E</th></tr>
+        <tr><td class="l">流动资产</td><td>1,450</td><td>1,520</td><td>1,590</td><td>1,650</td></tr>
+        <tr><td class="l">非流动资产</td><td>2,475</td><td>2,630</td><td>2,740</td><td>2,840</td></tr>
+        <tr class="tot"><td class="l">资产总计</td><td>3,925</td><td>4,150</td><td>4,330</td><td>4,490</td></tr>
+        <tr><td class="l">流动负债</td><td>1,600</td><td>1,725</td><td>1,805</td><td>1,865</td></tr>
+        <tr><td class="l">非流动负债</td><td>920</td><td>995</td><td>1,043</td><td>1,071</td></tr>
+        <tr class="tot"><td class="l">负债合计</td><td>2,520</td><td>2,720</td><td>2,848</td><td>2,936</td></tr>
+        <tr><td class="l">少数股东权益</td><td>715</td><td>690</td><td>679</td><td>678</td></tr>
+        <tr><td class="l">归母股东权益</td><td>690</td><td>740</td><td>803</td><td>876</td></tr>
+        <tr class="tot"><td class="l">负债与权益总计</td><td>3,925</td><td>4,150</td><td>4,330</td><td>4,490</td></tr>
+      </table>
+
+      <div class="tcap" style="margin-top:4mm">主要财务比率</div>
+      <table class="fs">
+        <tr><th style="width:36%">指标</th><th>2025A</th><th>2026E</th><th>2027E</th><th>2028E</th></tr>
+        <tr class="grp"><td colspan="5">成长能力（%）</td></tr>
+        <tr><td class="l">营业收入增速</td><td>11.7</td><td>2.7</td><td>5.3</td><td>4.0</td></tr>
+        <tr><td class="l">归母净利润增速</td><td>188.8</td><td>28.3</td><td>25.9</td><td>16.4</td></tr>
+        <tr class="grp"><td colspan="5">获利能力（%）</td></tr>
+        <tr><td class="l">毛利率</td><td>13.2</td><td>14.3</td><td>15.3</td><td>15.9</td></tr>
+        <tr><td class="l">归母净利率</td><td>2.5</td><td>3.1</td><td>3.7</td><td>4.1</td></tr>
+        <tr><td class="l">ROE</td><td>6.6</td><td>7.8</td><td>9.1</td><td>9.7</td></tr>
+        <tr class="grp"><td colspan="5">偿债能力</td></tr>
+        <tr><td class="l">资产负债率（%）</td><td>64.2</td><td>65.5</td><td>65.8</td><td>65.4</td></tr>
+        <tr><td class="l">流动比率（倍）</td><td>0.91</td><td>0.88</td><td>0.88</td><td>0.88</td></tr>
+        <tr class="grp"><td colspan="5">每股指标（元）</td></tr>
+        <tr><td class="l">每股收益</td><td>0.21</td><td>0.26</td><td>0.33</td><td>0.39</td></tr>
+        <tr><td class="l">每股净资产</td><td>3.14</td><td>3.37</td><td>3.66</td><td>3.99</td></tr>
+        <tr><td class="l">每股经营现金流</td><td>2.00</td><td>1.91</td><td>2.19</td><td>2.37</td></tr>
+        <tr class="grp"><td colspan="5">估值指标（倍）</td></tr>
+        <tr><td class="l">PE</td><td>23.4</td><td>18.2</td><td>14.5</td><td>12.4</td></tr>
+        <tr><td class="l">PB</td><td>1.53</td><td>1.43</td><td>1.31</td><td>1.21</td></tr>
+        <tr><td class="l">EV/EBITDA</td><td>6.9</td><td>6.3</td><td>5.6</td><td>5.2</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="scap" style="margin-top:3mm">注：资产负债表按 2025 年报口径并随盈利与资本开支推演，各年资产＝负债＋权益；现金流量表 2025A 为年报实际值，2026E 起为作者测算；PE、PB 按 2026 年 12 月 2 日收盘价 4.81 元计算；EV/EBITDA 中 EV 按总市值 1,056 亿元加有息负债净额约 990 亿元估算。资料来源：公司年报、公开行情，作者测算。</div>
+
+  <div class="rf"><span>本报告为个人独立研究，不构成投资建议</span><span>9 / 10</span></div>
+</div>
+
+<!-- ==================== P10 声明 ==================== -->
+<div class="page">
+  <div class="rh"><span>行业深度研究 · 半导体显示</span><span>TCL 科技（000100）</span></div>
+
+  <h2>评级说明与免责声明</h2>
+
+  <div class="disc-h">特别说明</div>
+  <p class="disc">本报告为作者个人独立完成的研究作品，用于求职作品展示与学术交流。作者不具备中国证券业协会授予的证券投资咨询执业资格，本报告不属于证券研究报告，不构成任何投资建议或投资咨询意见，亦不构成任何证券的买卖要约或要约邀请。</p>
+
+  <div class="disc-h">评级说明</div>
+  <table class="t" style="font-size:7.4pt;margin-bottom:1.2mm">
+    <tr><th style="width:18%">评级</th><th>说明（未来 6–12 个月相对沪深 300 指数）</th></tr>
+    <tr><td>买入</td><td class="l">相对涨幅在 15% 以上</td></tr>
+    <tr><td>增持</td><td class="l">相对涨幅在 5%–15% 之间</td></tr>
+    <tr><td>中性</td><td class="l">相对涨跌幅在 −5%–5% 之间</td></tr>
+    <tr><td>减持</td><td class="l">相对跌幅在 5%–15% 之间</td></tr>
+    <tr><td>卖出</td><td class="l">相对跌幅在 15% 以上</td></tr>
+  </table>
+  <p class="disc" style="text-indent:0;font-size:7.4pt;color:#444">本报告为首次覆盖，给予「买入」评级：目标价 5.80 元，较 2026 年 12 月 2 日收盘价 4.81 元有 20.6% 的上行空间，达到买入评级的涨幅要求。评级标准为作者自定义，仅用于本报告内部逻辑自洽，不代表任何机构的评级体系。</p>
+
+  <div class="disc-h">分析方法的局限性</div>
+  <p class="disc">本报告采用分部加总与相对估值相结合的方法：先按业务拆分收入、成本与权益比例，再以历史 PE 中枢折价给出目标倍数。该方法的局限在于，面板价格、光伏减亏节奏与新产线良率均存在不确定性，分部假设的任何一项偏离都会改变结果；相对估值依赖可比公司与历史中枢的有效性，市场风格切换时倍数可能长期偏离中枢。敏感性分析已列出主要变量的影响区间，但不覆盖所有情形。</p>
+
+  <div class="disc-h">免责声明</div>
+  <p class="disc">本报告全部数据来自公司定期报告、行业机构公开数据与公开行情接口，不包含任何原实习单位或第三方的保密信息。作者力求数据准确完整，但不对其准确性、完整性或时效性作出明示或暗示的保证。</p>
+  <p class="disc">报告中的预测、估值与评级仅代表作者基于公开信息在报告日的判断，可能与实际情况存在重大差异。作者不承担因使用本报告内容而产生的任何直接或间接损失。读者应独立判断并自行承担投资风险。</p>
+  <p class="disc">本报告仅用于个人求职作品展示与学术交流。未经作者书面许可，任何机构和个人不得以任何形式复制、转发、引用或用于商业用途；引用请注明作者及出处，且不得进行有悖原意的删改。</p>
+
+  <div class="disc-h">信息披露</div>
+  <p class="disc">作者声明：截至本报告发布日，作者未持有 TCL 科技（000100）及本报告所涉可比公司的证券，与上述公司不存在业务往来或利益关系；本报告不涉及任何未公开信息。</p>
+  <p class="disc">数据披露：公司财务数据来自 TCL 科技、TCL 中环、京东方 A 的定期报告；行业数据来自洛图科技（RUNTO）、Omdia、群智咨询的公开资料；行情数据来自公开行情接口。所有第三方数据均标注来源，作者未对其作实质性修改，测算部分均已注明假设。</p>
+
+  <div style="margin-top:7mm;padding-top:3mm;border-top:.8pt solid #333;display:flex;justify-content:space-between;align-items:flex-end;font-size:8pt;color:#444">
+    <div>
+      <div style="font-family:'SimHei','黑体',sans-serif;font-size:10pt;font-weight:700;color:#111">吴乾军</div>
+      <div style="margin-top:1.4mm">数量经济学硕士 · 东北财经大学</div>
+      <div style="margin-top:.6mm">13359772695 ｜ JoakimStarr@foxmail.com</div>
+    </div>
+    <div style="text-align:right">
+      <div>2026 年 12 月 2 日</div>
+      <div style="margin-top:.6mm;color:#777">个人独立研究作品 · 非证券研究报告</div>
+    </div>
+  </div>
+
+  <div class="rf"><span>本报告为个人独立研究，不构成投资建议</span><span>10 / 10</span></div>
+</div>
+
+</body>
+</html>
