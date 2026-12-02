@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=800">
+<meta name="robots" content="noindex,nofollow">
+<title>吴乾军 - 简历</title>
+<style>
+@page { size: A4; margin: 0; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Microsoft YaHei","微软雅黑",sans-serif; background:#fff; color:#1A1A1A; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.page { width:210mm; min-height:297mm; margin:0 auto; position:relative; padding:9mm 12mm 6mm 19mm; }
+.page::before { content:""; position:absolute; left:15mm; top:31mm; bottom:0; width:1px; background:#9DB4BE; }
+
+/* header */
+.head { position:relative; padding-right:30mm; }
+.doc-title { display:flex; align-items:center; gap:4mm; }
+.doc-title .cn { font-family:"SimSun","宋体",serif; font-size:27pt; font-weight:700; color:#3B6171; letter-spacing:2px; line-height:1.15; }
+.doc-title .bar { width:1.5px; height:9mm; background:#9DB4BE; }
+.doc-title .en { font-family:"Times New Roman",Georgia,serif; font-size:14pt; font-weight:700; color:#33424B; letter-spacing:.5px; }
+.photo { position:absolute; top:1mm; right:0; width:24mm; height:32mm; overflow:hidden; }
+.photo img { width:100%; height:100%; object-fit:cover; display:block; }
+
+.ribbon { display:flex; align-items:flex-end; margin:3mm 0 0 -19mm; width:151mm; height:5mm; }
+.ribbon .a { width:121mm; height:5mm; background:#4B707F; clip-path:polygon(0 0, calc(100% - 2mm) 0, 100% 100%, 0 100%); }
+.ribbon .b { width:28.8mm; height:3.2mm; margin-left:-0.48mm; background:#BC9963; clip-path:polygon(0 0, 100% 0, 100% 100%, 1.28mm 100%); }
+
+.foot { position:absolute; left:0; bottom:0; width:70%; height:2.8mm; display:flex; align-items:flex-end; }
+.foot .a { width:64%; height:2.8mm; background:#4B707F; clip-path:polygon(0 0, calc(100% - 3.2mm) 0, 100% 100%, 0 100%); filter:drop-shadow(0 .4mm .8mm rgba(20,42,52,.3)); }
+.foot .b { width:34%; height:2.2mm; margin-left:-1.71mm; background:#BC9963; clip-path:polygon(0 0, 100% 0, 100% 100%, 2.5mm 100%); }
+
+/* info */
+.info { display:grid; grid-template-columns:42.5mm 1fr; grid-template-rows:auto auto auto; margin:3.6mm 0 -2.9mm; padding-right:25mm; }
+.info .item { display:flex; font-size:9.6pt; line-height:1.95; }
+.info .item:nth-child(1) { grid-column:1; grid-row:1; }
+.info .item:nth-child(2) { grid-column:1; grid-row:2; }
+.info .item:nth-child(3) { grid-column:2; grid-row:1; }
+.info .item:nth-child(4) { grid-column:2; grid-row:2; }
+.info .item:nth-child(n+3) { border-left:1px solid #D2DDE1; padding-left:5mm; }
+.info .k { flex:none; width:18.5mm; color:#3A3A3A; letter-spacing:.5px; }
+.info .v { flex:1; color:#1F1F1F; }
+.info .v a.link { color:inherit; text-decoration:none; }
+.info .v a.link:hover { text-decoration:underline; }
+.info .gh { grid-column:2; grid-row:3; display:flex; align-items:baseline; border-left:1px solid #D2DDE1; padding-left:5mm; font-size:9.6pt; line-height:1.5; }
+.info .gh .k { letter-spacing:1.58px; }
+
+/* section */
+.sec { margin-bottom:4mm; }
+.sec-head { display:flex; align-items:flex-end; position:relative; margin-left:-7.6mm; margin-bottom:3.6mm; }
+.sec-head::before { content:""; position:absolute; left:0; bottom:-3.2mm; width:3.6mm; height:3.2mm; background:#3D5B68; clip-path:polygon(0 0, 100% 0, 100% 100%); filter:drop-shadow(0 .3mm .6mm rgba(20,42,52,.35)); }
+.sec-head .tab { flex:none; position:relative; width:33.4mm; height:9.4mm; background:#4B707F; color:#fff; font-family:"SimHei","黑体",sans-serif; font-size:11pt; font-weight:700; letter-spacing:1.5px; display:flex; align-items:center; padding-left:5.6mm; clip-path:polygon(0 0, calc(100% - 5.4mm) 0, 100% 100%, 0 100%); filter:drop-shadow(0 .4mm .8mm rgba(20,42,52,.3)); }
+.sec-head .tab::before { content:""; position:absolute; right:0; top:0; bottom:0; width:6.6mm; background:linear-gradient(to right, rgba(20,42,52,0) 20%, rgba(20,42,52,.12) 52%, rgba(20,42,52,.38) 100%); }
+.sec-head .diag { position:absolute; left:24.54mm; top:0; width:0; height:0; display:block; }
+.sec-head .diag::before, .sec-head .diag::after { content:""; position:absolute; top:0; height:10.85mm; background:rgba(255,255,255,.92); transform-origin:top left; transform:rotate(-29.86deg); }
+.sec-head .diag::before { left:0; width:.15mm; }
+.sec-head .diag::after { left:1.73mm; width:.3mm; }
+.sec-head .line { flex:1; height:1px; background:#A9BEC6; margin-left:.9mm; }
+.sec-body { font-size:9.6pt; line-height:1.58; text-align:justify; text-justify:inter-ideograph; }
+.sec-body p { margin-bottom:1px; }
+.sec-body .indent { padding-left:4.2mm; position:relative; }
+.sec-body .indent::before { content:""; position:absolute; left:1.2mm; top:.68em; width:1.1mm; height:1.1mm; border-radius:50%; background:#4B707F; }
+
+ul.b { list-style:none; }
+ul.b > li { position:relative; padding-left:0; line-height:1.58; text-align:justify; text-justify:inter-ideograph; }
+ul.b > li::before { content:""; position:absolute; left:1.1mm; top:.72em; width:1.15mm; height:1.15mm; border-radius:50%; background:#4B707F; }
+ul.b > li:has(.row)::before { display:none; }
+ul.b > li + li { margin-top:2mm; }
+ul.b > li > b { display:inline-block; width:65px; text-align:justify; text-align-last:justify; }
+ul.b > li:has(> b)::before { display:none; }
+ul.b b { font-weight:700; }
+
+.row { display:flex; align-items:baseline; gap:3mm; }
+.row .grow { flex:1; }
+.row .date { white-space:nowrap; font-size:9.2pt; color:#444; }
+.school { font-weight:700; }
+.co { font-weight:400; font-size:9pt; color:#6B7A80; }
+.edu .row .school { flex:none; width:21mm; white-space:nowrap; }
+.edu .row .major { flex:none; width:21mm; white-space:nowrap; }
+.edu .row .degree { flex:none; white-space:nowrap; }
+.nb { white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <div class="doc-title"><span class="cn">个人简历</span><span class="bar"></span><span class="en">Personal resume</span></div>
+    <div class="photo"><img src="avatar.jpg" alt=""></div>
+  </div>
+  <div class="ribbon"><span class="a"></span><span class="b"></span></div>
+
+  <div class="info">
+    <div class="item"><span class="k">姓　　名：</span><span class="v">吴乾军</span></div>
+    <div class="item"><span class="k">电　　话：</span><span class="v">133****2695</span></div>
+    <div class="item"><span class="k">邮　　箱：</span><span class="v">JoakimStarr@foxmail.com</span></div>
+    <div class="item"><span class="k">求职意向：</span><span class="v">量化研究 / 数据分析实习生</span></div>
+    <div class="gh"><span class="k">GitHub：</span><span class="v"><a class="link" href="https://github.com/JoakimStarr" target="_blank" rel="noopener">github.com/JoakimStarr</a></span></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="tab">教育背景</span><span class="diag"></span><span class="line"></span></div>
+    <div class="sec-body">
+      <ul class="b edu">
+        <li><div class="row"><span class="school">东北财经大学</span><span class="major">数量经济学</span><span class="degree">硕士</span><span class="grow"></span><span class="date">2025.09 – 2028.01</span></div>
+          <div class="indent">主修高级计量、宏微观经济学与时间序列分析；2025 年入学奖学金，2025、2026 年连续两年获校级二等奖学金。</div></li>
+        <li><div class="row"><span class="school">九江学院</span><span class="major">金融工程</span><span class="degree">本科</span><span class="grow"></span><span class="date">2020.09 – 2024.07</span></div>
+          <div class="indent">MathorCup 数学建模三等奖、华数杯全国三等奖、全国大学生数学建模竞赛江西省三等奖。</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="tab">项目经历</span><span class="diag"></span><span class="line"></span></div>
+    <div class="sec-body">
+      <ul class="b">
+        <li><div class="row"><span class="school">A 股 MAX 因子（彩票效应）实证研究</span><span>个人研究项目</span><span class="grow"></span></div>
+          <div class="indent">用 baostock 全 A 股五年日频数据（2021.08–2026.11，5,400 余只）复现 Bali et al. (2011) 的 MAX 效应：以当月最大单日收益为因子，ST、停牌、上市未满一年按逐日状态表判断，避免前视偏差；再对规模、换手、短期反转做横截面正交化，确认效应独立于已知风格。</div>
+          <div class="indent">60 个月内 Rank IC 为 −0.095（t = −4.06），五分组月均收益由 Q1 的 0.83% 单调降至 Q5 的 −0.23%，多空年化 13.6%；正交化后仍有 −0.031，且集中于高波动组（−0.044），2024 年后衰减。剔除 MAX 最高的 20% 后，年化由 3.8% 升至 6.4%（扣费 5.7%），最大回撤由 −29.9% 收窄至 −24.6%。</div></li>
+        <li><div class="row"><span class="school">消费信贷风险策略分析</span><span>个人项目</span><span class="grow"></span></div>
+          <div class="indent">平台 2013–2016 年风险上行 67%、定价反降 7.5%，用 66.6 万笔贷款重建评分卡与定价：补充 DTI、FICO、期限等申请变量，OOT 样本 AUC 由 0.674 升至 0.700、KS 由 0.265 升至 0.290。</div>
+          <div class="indent">按评分重做准入切点，同等坏账率下通过率多放 3.8–8.4 个百分点；按 PD 十分位测算净收益，建议拒绝最高风险 20%，坏账率由 23.1% 降至 18.3%，组合净收益由 0.349 亿升至 0.361 亿。</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="tab">实习经历</span><span class="diag"></span><span class="line"></span></div>
+    <div class="sec-body">
+      <ul class="b">
+        <li><div class="row"><span class="school">深圳素问智能信息技术有限公司<span class="co">（AI 数据处理服务商）</span></span><span>数据开发实习生</span><span class="grow"></span><span class="date">2026.07 – 2026.10</span></div>
+          <div class="indent">在数据开发实习中，面对行业资讯、政策法规、招投标等数据来源分散、格式不一的问题，我用 Python 与 Playwright 搭建采集链路，最终做到新增数据源只需改动采集层、日更稳定运行。</div>
+          <div class="indent">统一字段、入库前校验并支持断点续跑；针对中汽协、公众号等强反爬来源，采用接口与页面两条通道并按域名限速，下游无需随数据源调整。</div></li>
+        <li><div class="row"><span class="school">重庆风逸捷科技有限公司<span class="co">（量化做市策略团队）</span></span><span>策略开发实习生</span><span class="grow"></span><span class="date">2025.04 – 2025.08</span></div>
+          <div class="indent">在策略开发实习中，面对 Meteora DAMM 未公开定价文档、AMM 定价逻辑只能从合约反推的问题，我从 V1、V2 的 swap 逻辑推导不变量与滑点项，最终使模型价与实际成交价基本吻合。</div>
+          <div class="indent">以模型价与盘口价的偏离构建套利信号并回测；剩余偏差主要来自滑点，已单独拆出量化。</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="tab">专业技能</span><span class="diag"></span><span class="line"></span></div>
+    <div class="sec-body">
+      <ul class="b">
+        <li><b>研究能力：</b>因子构建与检验（Rank IC/ICIR、五分组回测、横截面正交化）、<span class="nb">point-in-time</span> 数据清洗、组合绩效评估</li>
+        <li><b>数据建模：</b>Python（pandas / NumPy）、SQL、WOE + 逻辑回归、LightGBM、Git</li>
+        <li><b>财务基础：</b>会计基础（初级会计）、财务报表逻辑、成本收益与定价测算</li>
+        <li><b>工　　具：</b><span class="nb">Linux（WSL Ubuntu）</span>、Claude Code；计算机三级、初级会计、CET-4</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot"><span class="a"></span><span class="b"></span></div>
+</div>
+</body></html>

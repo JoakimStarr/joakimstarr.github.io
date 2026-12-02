@@ -1,0 +1,1807 @@
+<!doctype html>
+<html lang="zh-CN" data-skin="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小苹果 ♥ 二狗子 · 恋爱时钟</title>
+<style>
+/* ==========================================================================
+   Task 3 · 皮肤系统
+   5 套皮肤，每套同时改变：配色、圆角(--r)、阴影深度(--shadow)、纸面(--grain/--tex)。
+   切换走 data-skin + CSS 变量，所以所有变化一瞬齐发，再由下面的 transition 补色。
+   ========================================================================== */
+
+/* 纸面颗粒（--grain 的两个极性）
+   真纸张的纹理是"稀疏的纤维暗点"，不是均匀噪点、更不是横格线：
+   把 fractalNoise 的亮度映射成 alpha 再走一次 gamma，只有最亮的一小撮噪声会
+   变成可见颗粒，其余全透明 —— 所以它只提供触感，不会把纸整体压灰。
+   浅色纸用暗点，深色纸用亮点。180px 瓦片由 stitchTiles 缝合，看不出重复。 */
+:root {
+  --grain-ink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='gamma' amplitude='.38' exponent='5'/%3E%3C/feComponentTransfer%3E%3CfeGaussianBlur stdDeviation='.35'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-dust:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='gamma' amplitude='.34' exponent='5'/%3E%3C/feComponentTransfer%3E%3CfeGaussianBlur stdDeviation='.35'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* 信笺的字：标题、题头、落款走楷体（系统字体，不加载任何字体文件）；
+     正文与控件仍走无衬线，保证小字号下的可读性。这是一套两字重的分工，不是随手混搭。 */
+  --serif:"Kaiti SC",KaiTi,STKaiti,"Songti SC",SimSun,Georgia,serif;
+  /* 纸面与界面件的圆角。皮肤自带的 --r 只留给翻牌 —— 那是硬件，不是纸。 */
+  --r-ui:3px;
+}
+
+/* ---- A 樱粉信笺（默认）暖白纸底 + 玫红 ---- */
+[data-skin="a"] {
+  --bg1:#fff4f0; --bg2:#ffe3e0;
+  --card:#fffdfc; --card2:#fff6f3;
+  --fg:#5a4550; --acc:#c2185b;
+  --hair:rgba(200,140,120,.3);
+  --r:.14em;
+  /* 三层落影：近处紧、中景柔、远景散开。只有一层时纸像贴纸，三层才有被抬起来的高度。 */
+  --shadow:0 2px 3px -1px rgba(120,70,80,.35),0 14px 26px -16px rgba(120,70,80,.38),0 46px 72px -42px rgba(120,70,80,.34),inset 0 1px 0 rgba(255,255,255,.65);
+  /* 纸面的定向光：左上亮、右下压暗。叠在 --tex 的柔光之上，纸才不是一块纯色板。 */
+  --sheen:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,0) 50%,rgba(120,70,80,.05));
+  --grain:var(--grain-ink);
+  --tex:radial-gradient(130% 100% at 26% -14%,rgba(255,255,255,.85),rgba(255,255,255,0) 58%);
+  --petal:#f0a9bf;
+}
+
+/* ---- B 星夜绒蓝 深蓝夜空 + 冷调蓝紫，细密星点 ---- */
+[data-skin="b"] {
+  --bg1:#1a1f3d; --bg2:#0f1226;
+  --card:#232a52; --card2:#1c2244;
+  --fg:#eef1ff; --acc:#7c9cff;
+  --hair:rgba(160,180,255,.22);
+  --r:.24em;
+  --shadow:0 2px 3px -1px rgba(0,0,0,.5),0 14px 26px -16px rgba(0,0,0,.6),0 46px 72px -42px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);
+  --sheen:linear-gradient(145deg,rgba(150,170,255,.14),rgba(0,0,0,0) 50%,rgba(0,0,0,.2));
+  --grain:var(--grain-dust);
+  --tex:radial-gradient(130% 100% at 26% -14%,rgba(150,170,255,.10),rgba(150,170,255,0) 60%);
+  --petal:#8ea6ff;
+}
+
+/* ---- C 抹茶森系 清透苔绿，晨雾渐层 ---- */
+[data-skin="c"] {
+  --bg1:#eef5ea; --bg2:#dde9d6;
+  --card:#fbfdf8; --card2:#f2f7ec;
+  --fg:#3f5540; --acc:#4e9b5f;
+  --hair:rgba(90,140,95,.28);
+  --r:.5em;
+  --shadow:0 2px 3px -1px rgba(60,90,65,.32),0 14px 26px -18px rgba(60,90,65,.38),0 46px 72px -42px rgba(60,90,65,.38),inset 0 1px 0 rgba(255,255,255,.7);
+  --sheen:linear-gradient(145deg,rgba(255,255,255,.5),rgba(255,255,255,0) 50%,rgba(60,90,65,.05));
+  --grain:var(--grain-ink);
+  --tex:radial-gradient(130% 100% at 26% -14%,rgba(255,255,255,.8),rgba(255,255,255,0) 58%);
+  --petal:#8fc79b;
+}
+
+/* ---- D 暗夜墨金 深棕近黑 + 香槟金，斜纹绒布 ---- */
+[data-skin="d"] {
+  --bg1:#241d18; --bg2:#141010;
+  --card:#2b231d; --card2:#241d18;
+  --fg:#f5ead8; --acc:#d4af6a;
+  --hair:rgba(212,175,106,.28);
+  --r:.1em;
+  --shadow:0 2px 3px -1px rgba(0,0,0,.55),0 18px 34px -16px rgba(0,0,0,.62),0 46px 72px -42px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,230,180,.14);
+  --sheen:linear-gradient(145deg,rgba(212,175,106,.12),rgba(0,0,0,0) 50%,rgba(0,0,0,.22));
+  --grain:var(--grain-dust);
+  --tex:radial-gradient(130% 100% at 26% -14%,rgba(212,175,106,.10),rgba(212,175,106,0) 60%);
+  --petal:#d4af6a;
+}
+
+/* ---- E 奶油雾蓝 雾蓝 + 灰蓝，顶部柔光 ---- */
+[data-skin="e"] {
+  --bg1:#eaf1f6; --bg2:#dbe7ef;
+  --card:#fbfdff; --card2:#f2f7fb;
+  --fg:#3c4a58; --acc:#5b8fb9;
+  --hair:rgba(90,130,160,.26);
+  --r:.34em;
+  --shadow:0 2px 3px -1px rgba(70,100,125,.3),0 12px 26px -18px rgba(70,100,125,.38),0 46px 72px -42px rgba(70,100,125,.34),inset 0 1px 0 rgba(255,255,255,.65);
+  --sheen:linear-gradient(145deg,rgba(255,255,255,.5),rgba(255,255,255,0) 50%,rgba(70,100,125,.05));
+  --grain:var(--grain-ink);
+  --tex:radial-gradient(130% 100% at 26% -14%,rgba(255,255,255,.8),rgba(255,255,255,0) 58%);
+  --petal:#9dc3d8;
+}
+
+/* ---- 基础版式 ---- */
+body {
+  margin: 0;
+  font-family: system-ui, "Microsoft YaHei", sans-serif; /* 系统字体栈，不加载任何字体文件 */
+  /* 桌面：光从上方落下，纸面才有"被照亮"的理由。 */
+  background: radial-gradient(120% 90% at 50% -10%, var(--bg1), var(--bg2) 72%);
+  color: var(--fg);
+  min-height: 100vh;
+}
+
+/* 「切换丝滑」的落点：只过渡颜色类属性。
+   绝不用 all 关键字 —— all 会把 border-radius、尺寸等布局属性也动画化，
+   切皮肤时卡片会出现可见抖动（本项目最核心的体验要求）。
+   Task 4 起把时钟的着色元素（牌面、牌内文字、牌外投影、分组标签）也加进来：
+   它们全都吃 --card/--card2/--fg/--hair，漏掉任何一个都会在切皮肤时硬切闪一下。
+   异地恋胶囊开关同理：胶囊本体、轨道、表单输入框、摘要行、倒计时与编辑钮都吃皮肤色，
+   一并列进来，切皮肤时才整块淡切而不是硬闪。 */
+body, .page, .block, .title, .eyebrow, .btn, .heart, .clock-label, .months,
+.tick-flip, .tick-flip-panel, .tick-flip-shadow,
+.ldr-cap, .ldr-cap-track, .ldr-cap-label, .ldr-box, .ldr-field input,
+.ldr-route, .ldr-count, .ldr-edit {
+  transition: background-color .35s, color .35s, border-color .35s, box-shadow .35s;
+}
+
+/* 背景装饰层（Task 6 花瓣 / 彩带）。canvas 不给宽高时默认 300x150 且参与内联布局，
+   先钉成固定铺满的覆盖层，避免在卡片上方留一块空白、也避免撑出横向滚动。 */
+#petals, #hearts {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.page {
+  position: relative;
+  max-width: 680px;
+  margin: 40px auto;
+  padding: 40px 36px 30px;
+  border-radius: var(--r-ui);
+  background-color: var(--card);
+  /* 纸面三层：定向光（左上亮、右下暗）+ 颗粒（每 180px 无缝平铺）+ 各皮肤的柔光。 */
+  background-image: var(--sheen, none), var(--grain, none), var(--tex, none);
+  background-size: auto, 180px 180px, auto;
+  /* 1) 右下露出两张叠在底下的纸：0 模糊＝硬边，读作纸堆的切边；
+     2) 三层落影（在 --shadow 里），由近到远；
+     3) 底部内侧一道压暗，纸面下缘微微向观者卷起，不是一块平板。 */
+  box-shadow:
+    1px 1px 0 0 color-mix(in srgb, var(--card) 84%, #000),
+    5px 5px 0 -1px color-mix(in srgb, var(--card) 91%, #000),
+    9px 9px 0 -2px color-mix(in srgb, var(--card) 80%, #000),
+    var(--shadow),
+    inset 0 -34px 54px -44px rgba(0,0,0,.09);
+  border: 1px solid var(--hair);
+  /* 上沿受光：光从左上来，顶边比其余三边亮一档 */
+  border-top-color: color-mix(in srgb, var(--hair) 55%, rgba(255,255,255,.9));
+}
+
+/* 信笺题头：一条细线，中间一枚菱形。纯 CSS 画，不依赖任何符号字体。
+   先给一条规矩，再落日期 —— 这是信的开场。 */
+.ornament { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
+.ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background-color: var(--hair); }
+.ornament i { width: 5px; height: 5px; border: 1px solid var(--acc); transform: rotate(45deg); }
+
+/* 日期行：信笺的"某年某月某日"，字距拉开、颜色压淡，退到标题后面 */
+.eyebrow {
+  margin: 0;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: .84rem;
+  letter-spacing: .2em;
+  margin-right: -.2em;   /* 抵消 letter-spacing 在末字后留下的那半格，保证真正居中 */
+  color: var(--fg);
+  opacity: .68;
+}
+.title {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  margin: 12px 0 0;
+}
+/* 标题里的 ♥ 是品牌元素：用 --acc 让它每套皮肤都"发光"，而不是跟着正文色走。
+   aria-hidden 交给外层 span，屏幕阅读器只读名字不读符号。颜色参与 transition 淡切。 */
+.heart { color: var(--acc); }
+
+/* 按钮：纸面上的一个方框，不是胶囊。底色透明，让它像盖在纸上的印。
+   圆角只留 --r-ui（3px），全站界面件统一。 */
+.btn {
+  font: inherit;
+  font-size: .84rem;
+  letter-spacing: .1em;
+  padding: 7px 18px;
+  border-radius: var(--r-ui);
+  border: 1px solid var(--hair);
+  background-color: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  /* 像一枚压在纸上的印章：上沿受光、下面一道极短的影 */
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 1px 2px rgba(0,0,0,.05);
+}
+.btn:hover { border-color: var(--acc); color: var(--acc); }
+/* 键盘焦点环（Tab 导航）。鼠标点击不触发 :focus-visible，不影响观感 */
+.btn:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+/* 原先这里有 .page > .btn { display:block; margin:22px auto 0 }，用来把 ♪ 单独居中一行。
+   三个按钮都进了 .btn-wrap，不再是 .page 的直接子级，这条规则对全页失效，已删除。 */
+
+/* 窄屏（≤480px，含 375px 档）：auto 边距会归零、卡片顶到屏幕边缘，
+   留 12px 槽 + 收窄内边距，保证卡片仍然"像一张卡片"且不横向溢出。 */
+@media (max-width: 480px) {
+  .page { margin-inline: 12px; padding-inline: 20px; }
+}
+
+/* ==========================================================================
+   Task 4 · 翻牌时钟（@pqina/flip · 车站翻牌：四组等大 + 硬中缝）
+   ========================================================================== */
+
+/* 时钟只用一个字号，四组完全共用 —— "全部等大"的落点。
+   注意：#clock 的字号同时决定 .tick-flip 的 em（min-width/margin/border-radius
+   全是 em 单位），所以这里调一档字号，四组牌面会同比缩放，不会破坏等大关系。 */
+#clock { font-size: 2.3rem; }
+
+/* fill 布局由库的 CSS 把四个 .clock-group 平分整行（flex:1 0 0; width:100%），
+   所以四组的"格子"天生等宽；gap 用 em 跟着字号同比缩放，不写死 px。 */
+.clock-groups { display: flex; align-items: flex-start; justify-content: center; gap: .16em; }
+.clock-group { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.clock-label { font-family: var(--serif); font-size: .76rem; letter-spacing: .3em; margin-right: -.3em; opacity: .6; }
+
+/* 四组等大：不单独放大任何一组（天数组不放大，也不缩）
+   注意 #clock 前缀：库的 flip.min.css 是按 brief 放在 </body> 前异步加载的，
+   文档序在本文 <style> 之后 —— 同特异性选择器（.tick-flip）会被库的表必胜。
+   实测确认：不加前缀时牌面算出 rgb(51,50,50)/#edebeb（库默认色），
+   硬中缝、皮肤联动、--r 圆角全部失效。加 #clock 把特异性抬到 id 级，
+   不管加载顺序如何都是皮肤的规则胜出。 */
+#clock .tick-flip {
+  margin: 0 .0625em;
+  /* 圆角封顶 5px：皮肤自带的 --r 最大到 .5em（≈18px），那在信纸上太"软"了。
+     保留 --r 作为皮肤参数，但纸上所有东西都得是克制的直角。 */
+  border-radius: min(var(--r), 5px);
+  /* 翻牌是摆在纸上的实体：上沿一道受光、下面一道短影。
+     只给外影不留内高光的话，浅色皮肤上会像一块贴上去的灰片。 */
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    0 2px 3px -1px rgba(0,0,0,.12),
+    0 9px 16px -10px rgba(0,0,0,.3);
+  /* 跨位数时不抖动：给牌位一个稳定的最小宽度 */
+  min-width: 1.06em;
+}
+
+/* ---- 硬中缝 + 上浅下深 ----
+   @pqina/flip v1.8.4 的真实 DOM（已核对 dist 源码 + 浏览器实测，见报告）：
+     .tick-flip                      牌位根
+     ├─ .tick-flip-spacer            隐藏，只负责撑尺寸
+     ├─ .tick-flip-front.tick-flip-shadow-top.tick-flip-shadow   静止态上半（底色由库里 transparency 兜底）
+     ├─ .tick-flip-back.tick-flip-shadow-bottom.tick-flip-shadow 静止态下半
+     ├─ .tick-flip-card-shadow
+     └─ .tick-flip-card             每次翻页插一张
+        ├─ .tick-flip-panel-front(.tick-flip-front .tick-flip-panel)  ← 上半牌，height:51%
+        └─ .tick-flip-panel-back (.tick-flip-back  .tick-flip-panel)  ← 下半牌，top:50%
+   库自己的 .tick-flip-panel 规则是 color:#edebeb; background-color:#333232。
+   注意：brief 里猜的 .tick-flip[data-animation="down"] 在这个版本不存在
+   （库里根本没有 data-animation 属性），照抄会静默失效，所以按下面对齐真实类名。 */
+/* #clock 前缀同上：库的 .tick-flip-panel{color:#edebeb;background-color:#333232}
+   文档序在后，不加前缀会整块盖掉这里的皮肤色。 */
+#clock .tick-flip-panel {
+  color: var(--fg);
+  background-color: var(--card);
+}
+/* 上半牌用卡面色，下半牌用 --card2 略深：两块颜色不同 → 50% 处自然形成
+   一条硬分界线（这就是"硬中缝"），同时有翻板的厚度感。
+   上下两半分别只保留外侧边框，中缝处不留双线。 */
+#clock .tick-flip-panel-front { border: 1px solid var(--hair); border-bottom: 0; }
+#clock .tick-flip-panel-back  { background-color: var(--card2); border: 1px solid var(--hair); border-top: 0; }
+/* 库默认给 .tick-flip-shadow 挂了很重的投影。信笺上的翻牌是"印上去的"，
+   不该浮起来 —— 只靠上下两半的色差与发色线交代厚度。 */
+#clock .tick-flip-shadow { box-shadow: none; }
+
+/* reduced-motion：停掉翻页动画，数字照常更新。
+   选择器要带 #clock：不加前缀时特异性 (0,2,0) 压不过上面 #clock .tick-flip-panel-front
+   的 (1,1,0)，border-color:transparent 会静默失效（实测确认）。 */
+.no-flip .tick-flip { transition: none !important; animation: none !important; }
+#clock.no-flip .tick-flip-panel { border-color: transparent; }
+
+/* 375px（360px 实际可用）：天数组已经是 3 张牌，四组等宽时牌面必须等比缩到
+   能塞进等宽格子里。按 .tick-flip 的 1.06em min-width + 两侧 .0625em margin 实测：
+   3 张牌 ≈ 3.555em，四格等宽需要 4×3.555em + 3×0.16em ≈ 14.7em ≤ 296px
+   → 字号 ≤ 20px。取 1.2rem（19.2px，14.7em ≈ 282px）留 5% 余量。 */
+@media (max-width: 480px) {
+  #clock { font-size: 1.2rem; }
+}
+
+/* ---- Task 6 · 花瓣层与爱心层 ----
+   两层都固定铺满视口且 pointer-events:none：装饰层绝不允许挡住页面交互。
+   花瓣是 canvas 画的（无 filter），爱心是普通 span + CSS 动画。 */
+/* 花瓣层在纸的上面 —— 花瓣是从纸面这一侧落下来的，必须能压住信笺。
+   放在纸背后，它永远只是背景装饰，落不到"信笺上"。 */
+#petals { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+#hearts { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+.page { position: relative; z-index: 1; }
+
+/* 点击爱心：上浮 + 淡出 + 轻微放大。
+   选择器必须带 #hearts：标题里的 <span class="heart">♥</span> 用的是同一个类名，
+   不加限定的话它会被 position:fixed + animation(forwards → opacity:0) 一起吃掉，
+   标题中间就空出一个洞（这是本项目里最隐蔽的一条样式串味）。 */
+#hearts .heart {
+  position: fixed;
+  pointer-events: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--acc);
+  z-index: 2;
+  animation: floatUp 1.2s ease-out forwards;
+}
+@keyframes floatUp {
+  0%   { opacity: 1; transform: translate(0, 0) scale(.6); }
+  20%  { transform: translate(0, -10px) scale(1.1); }
+  100% { opacity: 0; transform: translate(0, -90px) scale(1); }
+}
+/* 动效克制偏好：爱心直接出现后消失，不做上浮 */
+@media (prefers-reduced-motion: reduce) {
+  #hearts .heart { animation-duration: .01s; }
+}
+
+/* ==========================================================================
+   Task 5 · 里程碑 + 异地恋 + 相恋月数区块
+   ========================================================================== */
+
+/* 相恋月数副行：贴在时钟下方，弱化处理不抢主体的戏 */
+.months { text-align: center; font-family: var(--serif); font-size: .94rem; letter-spacing: .06em; opacity: .78; margin: 18px 0 0; }
+.months b { color: var(--acc); font-weight: 700; }
+
+/* 区块：不是"卡片里的卡片"，而是信纸上的一段 —— 上下各一条细线，左右通到页边。 */
+.block {
+  position: relative;
+  margin-top: 30px;
+  padding: 22px 2px 16px;
+  border: 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+/* 角标：坐在上边那条细线上，用纸色把线截断，像一枚印上去的小标签 */
+.chip {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 0;
+  /* 背景必须不透明：这个角标是骑在区块那条 1px 上边线上的，靠这块底色把线盖住。
+     用 opacity 压暗会把底色一起变半透明，线就从字中间透出来。 */
+  background-color: var(--card);
+  font-family: var(--serif);
+  font-size: .74rem;
+  letter-spacing: .18em;
+  margin-right: -.18em;
+  color: var(--fg);
+  color: color-mix(in srgb, var(--fg) 72%, transparent);
+}
+
+.block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ms-name { font-family: var(--serif); font-size: 1.14rem; font-weight: 700; letter-spacing: .04em; margin: 0; }
+.ms-left { font-size: .8rem; opacity: .7; white-space: nowrap; }
+.ms-story { font-size: .84rem; line-height: 1.65; opacity: .8; margin: 8px 0 0; }
+
+/* 进度：一条印刷线，墨色从左往右填满。不用胶囊 —— 胶囊是界面，不是纸。 */
+.track { height: 3px; margin-top: 16px; border-radius: 0; background-color: var(--hair); overflow: hidden; }
+.track-fill { height: 100%; width: 0; border-radius: 0; background-color: var(--acc); }
+.scale { display: flex; justify-content: space-between; font-size: .68rem; opacity: .55; margin-top: 6px; }
+
+/* 异地恋 · 胶囊开关（重做：一颗开关按钮，开 = 内容长在按钮正下方）
+   与底部 .btn（换个样子）同源：同款胶囊形、同款 hover 进强调色。
+   区别在内部多了一个轨道 + 滑块 —— 视觉上是"开关"不是"动作按钮"。
+   role="switch" 让读屏器按开关读（开/关），原生 <button> 保证键盘与触屏行为一致。 */
+.ldr-cap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: max-content;          /* 居中胶囊而不是撑满整行：与底部 .btn 同源 */
+  margin: 18px auto 0;
+  padding: 7px 16px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-ui);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  appearance: none;          /* 标准属性，抹平各平台按钮原生外观，只留我们的样式 */
+  cursor: pointer;
+}
+.ldr-cap:hover { border-color: var(--acc); color: var(--acc); }
+.ldr-cap:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.ldr-cap-track {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 20px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-ui);
+  background-color: var(--hair);
+  box-sizing: border-box;
+}
+.ldr-cap-knob {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--card);
+  box-shadow: 0 1px 2px rgba(0,0,0,.3);
+  /* 滑块自己把会用到的属性一次列全（transform 走自己的时长，颜色跟着皮肤淡切） */
+  transition: transform .25s ease, background-color .35s, box-shadow .35s;
+}
+.ldr-cap-label {
+  font-size: .78rem;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+/* 开：轨道与文字跳成强调色，滑块滑到右侧 */
+.ldr-cap[aria-checked="true"] .ldr-cap-track { background-color: var(--acc); border-color: var(--acc); }
+.ldr-cap[aria-checked="true"] .ldr-cap-knob { transform: translateX(14px); }
+.ldr-cap[aria-checked="true"] .ldr-cap-label { color: var(--acc); }
+
+/* 开启后的内容：带 hidden 属性时 display:none，完全不渲染不占位（这是"关"的形态）。 */
+.ldr-box {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-ui);
+  background-color: var(--card);
+}
+
+/* 表单：两个城市 + 一个日期，全部堆叠全宽 —— 375px 档不会横向溢出 */
+.ldr-form { display: flex; flex-direction: column; gap: 11px; }
+.ldr-field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: .72rem;
+  letter-spacing: .06em;
+  opacity: .72;
+}
+.ldr-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 12px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-ui);
+  background-color: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: .86rem;
+}
+.ldr-field input:focus { outline: 2px solid var(--acc); outline-offset: 2px; border-color: transparent; }
+.ldr-form .btn { align-self: center; margin-top: 2px; }
+
+/* 已填写摘要：城市A — 距离 — 城市B（距离没算出来时只有两个城市，不留空位）
+   + 见面倒计时 + 一颗小「编辑」 */
+.ldr-route {
+  margin: 0;
+  text-align: center;
+  font-size: .95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;   /* 城市名再长也只换行，绝不撑出横向滚动 */
+}
+.ldr-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-top: 9px;
+}
+.ldr-count { margin: 0; font-size: .9rem; font-weight: 700; color: var(--acc); }
+.ldr-edit {
+  padding: 4px 12px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-ui);
+  background-color: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+.ldr-edit:hover { border-color: var(--acc); color: var(--acc); }
+.ldr-edit:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+/* Task 7 · 天气条：拿不到数据就 hidden 静静消失，不留占位、不留破图标 */
+.weather { text-align: center; font-size: .8rem; opacity: .7; margin: 10px 0 0; }
+
+/* 收尾横线：把"信"与底部的动作分开，像写完正文后划的一道 */
+.rule-line { height: 1px; margin: 28px 0 0; background-color: var(--hair); }
+
+/* Task 8 · 音乐按钮：与「换个样子」同款但做成小方钮，排成一行 */
+.btn-wrap { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
+.btn-icon { padding: 7px 13px; font-size: 1rem; line-height: 1; }
+/* 原先这里有 #musicBtn[hidden] { display: none }，兜的是被 .page > .btn { display:block }
+   盖掉 UA 的 [hidden]{display:none}。那条规则已删，而 .btn / .btn-icon 都不设 display，
+   [hidden] 直接生效（flex 子项 display:none 即脱离布局），兜底不再需要。 */
+
+/* ==========================================================================
+   Task 9 · 分享弹窗（淡入淡出，不是 display 硬切）
+   .is-open 只切 opacity/visibility 这两个可过渡属性，布局从头到尾不变 ——
+   即"显示/隐藏"也不会引发重排。
+   ========================================================================== */
+.modal {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background-color: rgba(0, 0, 0, .45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s;
+  z-index: 10;
+}
+.modal.is-open { opacity: 1; visibility: visible; }
+
+.modal-body {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 20px;
+  max-width: 90vw;
+  max-height: 88vh;
+  overflow: auto;
+}
+.share-card {
+  width: 375px; max-width: 88vw;
+  border-radius: var(--r-ui);
+  box-shadow: var(--shadow);
+  background-color: var(--card);
+}
+.qr-offscreen {
+  /* 二维码不再挂在卡片下面当独立的一条，而是由 drawShareCard() 画进 750×1000 的卡片里。
+     但 qrcodejs 必须有一个真实元素让它 appendChild 自己的画布，所以留一个离屏容器。
+     用「定位到视口外」而不是 display:none —— 让元素保持可测量的状态更稳。 */
+  position: fixed; left: -99999px; top: 0;
+  width: 160px; height: 160px;
+  background: #fff;
+}
+.qr-offscreen canvas, .qr-offscreen img { display: block; }
+.modal-foot { display: flex; gap: 12px; align-items: center; }
+/* 关闭按钮浮在暗色遮罩上，不能沿用纸面按钮的透明底 —— 否则深色皮肤下变成暗字配暗底 */
+.modal-foot .btn { background-color: var(--card); border-color: transparent; }
+</style>
+</head>
+<body>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div id="hearts" aria-hidden="true"></div>
+<main class="page">
+  <div class="ornament" aria-hidden="true"><i></i></div>
+  <p class="eyebrow">始于 <span id="startDateText"></span></p>
+  <h1 class="title"><span id="nameA"></span> <span class="heart" aria-hidden="true">♥</span> <span id="nameB"></span></h1>
+
+  <!-- Task 4 · 翻牌时钟（车站翻牌：四组等大 + 硬中缝）。
+       @pqina/flip 用 UMD 全局 Tick；data-did-init 指定初始化回调，
+       data-credits="false" 关掉库自带的 credits 条。
+       四组等大是用户的明确设计决定（"车站翻牌 · 全部等大"）：
+       天/时/分/秒共用同一个字号和同一套 .tick-flip 规则，没有任何一组被单独放大。
+       天数不补零（见 @logic 里的 buildClockValues），位数增长时 data-repeat 自动加牌。 -->
+  <div class="tick" id="clock" data-did-init="setupClock" data-credits="false" aria-label="恋爱时钟">
+    <div data-layout="horizontal fill" class="clock-groups">
+      <div class="clock-group">
+        <div data-key="days" data-repeat="true" aria-hidden="true"><span data-view="flip" data-style="flip-duration:600; rounded:panels"></span></div>
+        <span class="clock-label">天</span>
+      </div>
+      <div class="clock-group">
+        <div data-key="hours" data-repeat="true" aria-hidden="true"><span data-view="flip" data-style="flip-duration:600; rounded:panels"></span></div>
+        <span class="clock-label">时</span>
+      </div>
+      <div class="clock-group">
+        <div data-key="minutes" data-repeat="true" aria-hidden="true"><span data-view="flip" data-style="flip-duration:600; rounded:panels"></span></div>
+        <span class="clock-label">分</span>
+      </div>
+      <div class="clock-group">
+        <div data-key="seconds" data-repeat="true" aria-hidden="true"><span data-view="flip" data-style="flip-duration:600; rounded:panels"></span></div>
+        <span class="clock-label">秒</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="months">相恋 <b id="loveMonths"></b></p>
+
+  <!-- Task 5 · 里程碑 -->
+  <section class="block" aria-label="纪念日进度">
+    <span class="chip">下一个里程碑</span>
+    <div class="block-head">
+      <h2 class="ms-name" id="msName"></h2>
+      <span class="ms-left" id="msLeft"></span>
+    </div>
+    <p class="ms-story" id="msStory"></p>
+    <div class="track" role="progressbar" aria-label="里程碑进度"><div class="track-fill" id="msFill"></div></div>
+    <div class="scale"><span id="msFrom"></span><span id="msTo"></span></div>
+  </section>
+
+  <!-- Task 5 · 异地恋（重做：一颗胶囊开关按钮）
+       关 = 该区块完全不渲染不占位，页面上只剩这颗开关；开 = 内容长在开关正下方。
+       开关是原生 <button> + role="switch"，语义是"开关"而不是"动作"，行为在所有浏览器一致。
+       用户只填两地的城市名 + 下次见面日期；距离由后台地理编码自动算。 -->
+  <button class="ldr-cap" id="ldrCap" type="button" role="switch" aria-checked="false" aria-controls="ldrBox">
+    <span class="ldr-cap-track" aria-hidden="true"><span class="ldr-cap-knob"></span></span>
+    <span class="ldr-cap-label">异地恋专区</span>
+  </button>
+  <div class="ldr-box" id="ldrBox" role="region" aria-label="异地恋信息" hidden>
+    <form class="ldr-form" id="ldrForm">
+      <div class="ldr-field">
+        <label for="ldrCityA">我在的城市</label>
+        <input id="ldrCityA" type="text" maxlength="20" autocomplete="off" placeholder="例如 北京" required>
+      </div>
+      <div class="ldr-field">
+        <label for="ldrCityB">TA 的城市</label>
+        <input id="ldrCityB" type="text" maxlength="20" autocomplete="off" placeholder="例如 上海" required>
+      </div>
+      <div class="ldr-field">
+        <label for="ldrDate">下次见面</label>
+        <input id="ldrDate" type="date" required>
+      </div>
+      <button class="btn" type="submit">保存</button>
+    </form>
+    <div class="ldr-sum" id="ldrSum" hidden>
+      <p class="ldr-route" id="ldrRoute"></p>
+      <div class="ldr-foot">
+        <p class="ldr-count" id="ldrCount"></p>
+        <button class="ldr-edit" id="ldrEdit" type="button">编辑</button>
+      </div>
+    </div>
+  </div>
+  <!-- Task 7 · 天气：拿不到就静默藏起来，绝不占位留白 -->
+  <p class="weather" id="weatherBar" hidden></p>
+
+  <!-- Task 8 · 音乐（恢复 V1 功能）。
+       浏览器禁止有声自动播放，所以默认静音自动播放，让用户自己点开。
+       若 CONFIG.music.src 指向的音频文件不存在，error 事件会直接把按钮藏掉。 -->
+  <audio id="bgm" src="audio/bgm.mp3" loop preload="none" muted></audio>
+  <!-- 三个操作按钮收在卡片末尾同一行，按重要性递减：分享（主动作）→ 换肤 → 音乐（环境音，最不需要被注意到）。
+       曾经放在标题下方，和名字♥、时钟抢同一块视觉权重；♪ 又独占底部一行，显得比换肤还重要。
+       .btn-wrap 的 flex 居中取代了旧的 .page > .btn { display:block }（按钮不再是 .page 的直接子级）。 -->
+  <div class="rule-line" aria-hidden="true"></div>
+  <div class="btn-wrap">
+    <button class="btn" id="shareBtn" type="button">分享甜蜜</button>
+    <button class="btn" id="skinBtn" type="button">换个样子</button>
+    <button id="musicBtn" class="btn btn-icon" type="button" aria-label="音乐开关">♪</button>
+  </div>
+</main>
+
+<!-- 二维码容器：离屏，只负责让 qrcodejs 有地方 appendChild 自己的画布；
+     真正的二维码由 drawShareCard() 合成进卡片。必须是普通元素（canvas 无法承载子画布）。 -->
+<div id="qrCanvas" class="qr-offscreen" aria-hidden="true"></div>
+
+<!-- Task 9 · 分享弹窗。默认只靠 visibility/opacity 隐藏，布局一直在，
+     所以打开/关闭都不会让背后的页面重排。 -->
+<div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-label="分享甜蜜">
+  <div class="modal-body">
+    <canvas id="shareCanvas" class="share-card" width="750" height="1000"></canvas>
+    <div class="modal-foot">
+      <button class="btn" id="shareClose" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+<script>
+/* @logic-start */
+const CONFIG = {
+  startDate: '2025-09-04',
+  names: ['小苹果', '二狗子'],
+  ldr: {
+    cityA: '务川', cityB: '祥云',
+    latA: 28.53, lngA: 106.95,
+    latB: 25.48, lngB: 99.68,
+    showDistance: false,            // 默认不显示两地距离：距离靠 Open-Meteo 地理编码实时算，
+                                    // 国内访问不稳定且有调用量限制，改成 true 才会显示
+    meetDate: '2025-11-14'
+  },
+  weather: { enabled: true },
+  music: { src: 'audio/bgm.mp3', defaultMuted: true },
+  milestones: [
+    { name: '恋爱满月', days: 30, story: '第一个月超甜，我们把平凡日子过成了故事。' },
+    { name: '百日纪念', days: 100, story: '一百天啦，想把这百天都记下来。' },
+    { name: '半年的日子', days: 182, story: '半年了，回头看每一天都算数。' },
+    { name: '一周年', days: 365, story: '又是一年，明年还在一起。' }
+  ],
+  defaultSkin: 'a'
+};
+
+// 解析 'YYYY-MM-DD' 为【本地】零点。切勿用 new Date(iso)——那会按 UTC 解析，
+// 在负时区机器上会退到前一天，相恋天数整整差一天（本项目最关键的时区陷阱）。
+const parseLocalDate = (iso) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d);
+};
+
+const DAY_MS = 86400000;
+
+// 现在时刻距起始日经过的整天/时/分/秒。now 早于起始日时整体归零。
+const elapsedParts = (startISO, now) => {
+  let ms = now.getTime() - parseLocalDate(startISO).getTime();
+  if (ms < 0) ms = 0;
+  const totalSeconds = Math.floor(ms / 1000);
+  return {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor(totalSeconds / 3600) % 24,
+    minutes: Math.floor(totalSeconds / 60) % 60,
+    seconds: totalSeconds % 60
+  };
+};
+
+// 把 base 往后推 k 个【日历月】；目标月份没有 base 的那一天时（如 1-31 → 2-31 不存在）
+// 夹到目标月最后一天（1-31 → 2-28/29）。锚点始终用 base 的原始日号，不级联漂移。
+const addCalendarMonths = (base, k) => {
+  const total = base.getFullYear() * 12 + base.getMonth() + k;
+  const y = Math.floor(total / 12);
+  const m = total % 12;
+  const lastDay = new Date(y, m + 1, 0).getDate();
+  return new Date(y, m, Math.min(base.getDate(), lastDay));
+};
+
+// 相恋整月数（按日历月推进，不是按 30 天）与不足一月的余下天数。
+// months = 从起始日最多能推进几个整月；extraDays = 最后一个整月纪念日到现在经过的天数。
+const loveMonths = (startISO, now) => {
+  const start = parseLocalDate(startISO);
+  let months = 0;
+  for (;;) {
+    const next = addCalendarMonths(start, months + 1);
+    if (next.getTime() > now.getTime()) break;
+    months += 1;
+  }
+  const anchor = addCalendarMonths(start, months);
+  let extraDays = Math.floor((now.getTime() - anchor.getTime()) / DAY_MS);
+  if (extraDays < 0) extraDays = 0;
+  return { months, extraDays };
+};
+
+// 下一个未达成里程碑：已过天数取自 elapsedParts().days，过滤 days 大于已过天数的项，
+// 按 days 升序取第一个。daysLeft = 该里程碑天数 - 已过天数。
+// percent = 上一个里程碑到当前里程碑之间的进度，整数并夹到 0–100；第一个里程碑从 0 起算。
+const nextMilestone = (milestones, startISO, now) => {
+  const elapsedDays = elapsedParts(startISO, now).days;
+  const prev = milestones
+    .filter((ms) => ms.days <= elapsedDays)
+    .reduce((max, ms) => (ms.days > max ? ms.days : max), 0);
+  const next = milestones
+    .filter((ms) => ms.days > elapsedDays)
+    .sort((a, b) => a.days - b.days)[0];
+  if (!next) return null;
+  const span = next.days - prev;
+  // 用 floor 而非 round 是故意的：进度条宁可少显示也不要向上取整越过真实进度，
+  // 且 floor 保证里程碑还没达成的毫秒间隙里 percent 永远不会提前跳到 100。别"顺手"改回 round。
+  const pct = span > 0 ? Math.floor(((elapsedDays - prev) / span) * 100) : 100;
+  const percent = pct < 0 ? 0 : pct > 100 ? 100 : pct;
+  return { name: next.name, story: next.story, daysLeft: next.days - elapsedDays, percent };
+};
+
+// 距目标 ISO 剩余的天数/小时（取整，不含分秒）。
+// 截止点取目标日的【结束】（即次日本地零点）：见面日当天还没过完就仍算"还有"，
+// 因为见面发生在当天之内；整个目标日都过去后（差值 <= 0）才返回 null。
+const countdownTo = (targetISO, now) => {
+  const target = parseLocalDate(targetISO);
+  const deadline = new Date(target.getFullYear(), target.getMonth(), target.getDate() + 1);
+  const ms = deadline.getTime() - now.getTime();
+  if (ms <= 0) return null;
+  const totalSeconds = Math.floor(ms / 1000);
+  return { days: Math.floor(totalSeconds / 86400), hours: Math.floor(totalSeconds / 3600) % 24 };
+};
+
+// 时钟四段的取值：补零成字符串，交给 flip 的 data-repeat 逐位翻牌。
+// 天数不补零 —— 位数会自己长（41 -> 100 -> 1000），data-repeat 会自动增加牌位。
+const pad = (n, w) => String(n).padStart(w, '0');
+const buildClockValues = (now) => {
+  const p = elapsedParts(CONFIG.startDate, now);
+  return {
+    days: String(p.days),
+    hours: pad(p.hours, 2),
+    minutes: pad(p.minutes, 2),
+    seconds: pad(p.seconds, 2)
+  };
+};
+
+/* ---- 花瓣物理（Task 6）----
+   强质感要求下仍然只用运动量极小的粒子：55 片，单 canvas，无 filter。
+   做成纯函数是为了可以脱离 DOM 直接单测。 */
+const PETAL_COUNT_DESKTOP = 90;   // 桌面 90 片（花瓣要密，但每片压淡一点，别盖住字）
+const PETAL_COUNT_NARROW = 46;    // 窄屏降到 46，避免小屏拥挤＋省电
+const PETAL_GRAVITY = 0.02;       // 每 1/60 秒 vy 的增量
+const PETAL_WIND = 0.004;         // 每 1/60 秒、每单位风力的 vx 增量
+
+/* makePetal(rng, w, h)：随机生成一片花瓣。
+   rng 是注入的随机源（页面传 Math.random，测试传固定函数），因此可单测。
+   y 初始在屏幕上方，首屏加载时花瓣是陆续飘进来的，
+   而不是一开始就全都糊在屏幕上。
+   depth 是景深：近的花瓣更大、更实、落得更快，远的小而淡 —— 一层里混出前后关系，
+   这是单层粒子能有的最便宜的立体感。 */
+const makePetal = (rng, w, h) => {
+  const depth = 0.55 + rng() * 0.9;        // 0.55 远 … 1.45 近
+  return {
+    x: rng() * w,
+    y: -20 - rng() * h * 0.3,
+    vx: (rng() - 0.5) * 0.4 * depth,
+    vy: (0.2 + rng() * 0.5) * depth,
+    rot: rng() * Math.PI * 2,
+    vrot: (rng() - 0.5) * 0.02,
+    flip: rng() * Math.PI * 2,             // 绕长轴（yaw）：决定看到的宽度
+    vflip: (rng() - 0.5) * 0.05 + 0.02,    // 偏向正方向，别让它卡在侧立不动
+    pitch: rng() * Math.PI * 2,            // 绕短轴（pitch）：决定看到的高度
+    vpitch: (rng() - 0.5) * 0.04 + 0.015,
+    sway: rng() * Math.PI * 2,             // 摆锤相位
+    vsway: 0.8 + rng() * 1.6,              // 摆锤角速度（rad/s）
+    swayAmp: 0.18 + rng() * 0.5,           // 横摆速度幅值（px/帧@60fps）
+    skew: 0.86 + rng() * 0.28,             // 左右不对称：花瓣不是规整的叶片
+    depth,
+    size: (5 + rng() * 7) * (0.7 + depth * 0.35),
+    alpha: (0.2 + rng() * 0.45) * Math.min(1, 0.55 + depth * 0.45),
+    bloom: rng() < 0.08,                     // 少数是整朵小花，其余是单片花瓣
+    rest: 0,                                // >0 表示正躺在纸上
+    tried: false                            // 越过纸面时只掷一次"要不要落下"的骰子
+  };
+};
+
+/* stepPetal(p, dt, wind)：推进一片花瓣一步，返回新对象（不改入参）。
+   dt 以秒为单位；风整体随时间正弦变化（渲染循环里算），这里只接受风力值。
+   横摆是真实花瓣最显眼的特征：它不像石头直着掉，而是一路左右荡着下来。 */
+const stepPetal = (p, dt, wind) => {
+  const tau = dt * 60;          // 归一化到 60fps 的步长
+  const swayV = Math.cos(p.sway || 0) * (p.swayAmp || 0);
+  return {
+    ...p,
+    x: p.x + (p.vx + swayV) * tau + wind * PETAL_WIND * tau,
+    y: p.y + p.vy * tau,
+    vx: p.vx + wind * PETAL_WIND * tau,
+    vy: p.vy + PETAL_GRAVITY * tau,
+    rot: p.rot + p.vrot * tau,
+    flip: (p.flip || 0) + (p.vflip || 0) * tau,
+    pitch: (p.pitch || 0) + (p.vpitch || 0) * tau,
+    sway: (p.sway || 0) + (p.vsway || 0) * dt
+  };
+};
+
+/* 掉出屏幕就该重生。落到底以下一个花瓣高度（含 20 的摆动余量）才算，
+   否则会在屏幕边缘闪一下就没了。 */
+const shouldRespawn = (p, h) => p.y > h + 20;
+
+/* ---- 天气文案映射（Task 7）---- */
+const WEATHER_MAP = {
+  0: ['晴', '☀'], 1: ['晴间多云', '⛅'], 2: ['多云', '⛅'], 3: ['阴', '☁'],
+  45: ['雾', '🌫'], 48: ['雾凇', '🌫'],
+  51: ['毛毛雨', '🌦'], 53: ['小雨', '🌦'], 55: ['中雨', '🌧'],
+  61: ['小雨', '🌧'], 63: ['中雨', '🌧'], 65: ['大雨', '🌧'],
+  71: ['小雪', '🌨'], 73: ['中雪', '🌨'], 75: ['大雪', '❄'],
+  80: ['阵雨', '🌦'], 81: ['强阵雨', '🌧'], 82: ['暴雨', '⛈'],
+  95: ['雷阵雨', '⛈'], 96: ['雷阵雨伴冰雹', '⛈'], 99: ['强雷暴冰雹', '⛈']
+};
+/* 未知 code 兜底成「未知/☁」，绝不返回 undefined ——
+   上游若返回了计划外的 code，页面也不能显示空白或崩掉。 */
+const weatherText = (code) => {
+  const hit = WEATHER_MAP[code] || ['未知', '☁'];
+  return { text: hit[0], icon: hit[1] };
+};
+
+/* ---- 异地恋（Task 5 重做）的纯函数：可单测，页面运行时代码直接复用 ----
+   LDR_DEFAULT：安全默认（关）。sanitizeLdr 做整包白名单校验 —— 任一字段
+   缺失/类型不对/字符串超长/日期不可解析，整体回落默认（关），绝不抛异常。 */
+const LDR_DEFAULT = { on: false, cityA: '', cityB: '', meetDate: '' };
+const LDR_CITY_MAX = 20;
+
+const sanitizeLdr = (raw) => {
+  if (!raw || typeof raw !== 'object') return { ...LDR_DEFAULT };
+  const { on, cityA, cityB, meetDate } = raw;
+  const okCity = (v) => typeof v === 'string' && v.length > 0 && v.length <= LDR_CITY_MAX;
+  const okDate = (v) => {
+    if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+    // 用分量回读校验：new Date(2026, 12, 40) 会顺手进位成合法日期，
+    // 必须让"该年月日"和构造结果精确相等才算数，13 月/40 日的脏值才拦得住。
+    const [y, m, d] = v.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  };
+  if (typeof on !== 'boolean' || !okCity(cityA) || !okCity(cityB) || !okDate(meetDate)) {
+    return { ...LDR_DEFAULT };
+  }
+  return { on, cityA, cityB, meetDate };
+};
+
+/* Haversine：两地直线距离（km）。城市 A/B 都用地理编码取坐标，距离不由用户填。 */
+const haversineKm = (lat1, lng1, lat2, lng2) => {
+  const toRad = (d) => (d * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2
+    + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+};
+
+// 'YYYY-MM-DD' → '2025 年 9 月 4 日'。信笺的日期写法：年月日俱全，月日不补零。
+const formatLetterDate = (iso) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${y} 年 ${m} 月 ${d} 日`;
+};
+
+globalThis.LoveLogic = {
+  parseLocalDate, elapsedParts, loveMonths, nextMilestone, countdownTo,
+  buildClockValues, makePetal, stepPetal, weatherText, shouldRespawn,
+  sanitizeLdr, haversineKm, LDR_DEFAULT, formatLetterDate,
+  PETAL_COUNT_DESKTOP, PETAL_COUNT_NARROW
+};
+globalThis.LoveConfig = CONFIG;
+/* @logic-end */
+
+/* ==========================================================================
+   页面运行时代码（Task 3 起的各功能）
+
+   注意声明顺序：本区块里【函数声明】会提升，【const/let】不会。
+   所以下面这个状态变量必须放在最前面 —— Task 3 的 setSkin() 在页面加载时
+   就会执行，而它要写的 petalFill 属于 Task 6。若把 petalFill 声明在 Task 6
+   的代码里，setSkin 一碰它就是 TDZ ReferenceError，整段脚本当场中断
+   （症状：花瓣不动、皮肤按钮失效、分享/天气/音乐全部不工作）。
+   ========================================================================== */
+let petalFill = '';   // --petal 的缓存值，由 Task 6 的 refreshPetalColor() 刷新
+/* 花瓣明暗用的基色（拆成 rgb 通道才能混白/混黑）与渐变缓存。
+   同样必须在这里声明：refreshPetalColor() 会在页面加载早期被 setSkin() 调用。 */
+let petalShade = { r: 240, g: 169, b: 191 };
+const petalGrads = new Map();
+
+/* ==========================================================================
+   Task 3 · 皮肤切换
+   皮肤只由 <html data-skin> 驱动，样式全部来自 CSS 变量；这里只负责读写与轮换。
+   ========================================================================== */
+const SKINS = ['a', 'b', 'c', 'd', 'e'];
+
+// localStorage 在隐私模式/禁用存储时可能抛错；此时退回内存变量，保证按钮仍然可用。
+let skinMemory = CONFIG.defaultSkin;
+const readSkin = () => {
+  try {
+    const saved = localStorage.getItem('love.skin');
+    return SKINS.includes(saved) ? saved : null;
+  } catch (_) { return null; }
+};
+const writeSkin = (key) => {
+  skinMemory = key;
+  try { localStorage.setItem('love.skin', key); } catch (_) { /* 忽略：本次会话仍可用 */ }
+};
+
+// 读：localStorage 优先，取不到/被禁用/脏值都往下一级兜底，最终回落 CONFIG.defaultSkin。
+// SKINS.includes 白名单不能丢——存了 "z" 之类的脏值时 data-skin 绝不能落到未知键上，
+// 否则 5 套皮肤样式全部失效、页面变成无样式。
+// 注意：localStorage 调用处直接写字面量 'love.skin'（全站只此一个键）。
+const getSkin = () => readSkin() || skinMemory || CONFIG.defaultSkin;
+
+const setSkin = (key) => {
+  document.documentElement.dataset.skin = key;
+  writeSkin(key);
+  // canvas 里的花瓣色取的是 --petal，换肤后必须重新读一次缓存，
+  // 否则要等到窗口 resize 才会变色（性能优化不能把"变"也一起优化没了）。
+  refreshPetalColor();
+};
+
+// 启动时把已保存的皮肤落上去（没存过则用 CONFIG.defaultSkin = 'a'）
+setSkin(getSkin());
+
+document.getElementById('skinBtn').addEventListener('click', () => {
+  const next = SKINS[(SKINS.indexOf(getSkin()) + 1) % SKINS.length];
+  setSkin(next);
+});
+
+/* ==========================================================================
+   Task 4 · 翻牌时钟运行时
+   库解析 .tick 时按 data-did-init 回调把翻牌实例交给 setupClock；
+   之后每秒用 buildClockValues 取一次真实时间写回 tick.value，
+   哪些数字变了由库自己按位判断，只翻变化的那一位。
+   ========================================================================== */
+let clockTimer = null;
+
+function setupClock(tick) {
+  /* 每秒钟沿一起更新：翻牌值 + 相恋月数 + 里程碑 + 异地恋倒计时。
+     三项渲染都自带 setText 的「不变不写」比较，所以同一秒内无需担心重复写入。 */
+  const apply = () => {
+    const now = new Date();
+    tick.value = buildClockValues(now);
+    setText(ui.months, renderMonths(now));
+    renderMilestones(now);
+    renderLdr(now);
+  };
+
+  clockTimer = Tick.helper.interval(apply, 1000);
+  apply();
+
+  // 切后台暂停，回来立刻按真实时间对齐（用户明确提过掉帧问题）
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { clockTimer.pause(); }
+    else { apply(); clockTimer.resume(); }
+  });
+
+  // reduced-motion：停掉翻页动画，数字照常更新
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.getElementById('clock').classList.add('no-flip');
+  }
+}
+
+/* ==========================================================================
+   Task 4 · 标题/眉头文案由 CONFIG 填充
+   DOM 里的三个 span 是 Task 2 留下的空壳，不填的话页面显示"从  起"和空标题。
+   只写 textContent：标题里的 ♥ 是 .heart span，innerHTML 会把它一起冲掉。
+   ========================================================================== */
+document.getElementById('startDateText').textContent = formatLetterDate(CONFIG.startDate);
+document.getElementById('nameA').textContent = CONFIG.names[0];
+document.getElementById('nameB').textContent = CONFIG.names[1];
+
+/* ==========================================================================
+   Task 4 · reduced-motion 降级（必须在 parse 之前做）
+   查过 v1.8.4 的 dist：翻页动画是 JS rAF 每帧写 rotateX transform 驱动的，
+   整个库的 CSS 里一条 transition/animation 都没有 ——
+   所以 .no-flip 那段 { transition:none; animation:none } 对翻页毫无作用
+   （实测确认：加上去牌照样翻）。真正能关掉动画的是牌的 flip-duration：
+   库每帧都读 style.flipDuration（来自 data-style），趁 parse 之前把时长压到 1ms，
+   数字就瞬间到位、不再翻牌；牌面/硬中缝/皮肤联动全部保留，数字照常每秒更新。
+   注意：时长必须写【无单位数字】（600 = 600ms）。带单位的 "600ms" 会被样式解析器
+   当普通字符串留下（v1.8.4 的 gt() 只对 transition* 系列属性做单位换算），
+   于是 (now-offset)/"600ms" = NaN → rotateX(NaN) 被浏览器静默丢弃 →
+   牌永远停在 rotateX(0deg) 不翻也不清理，显示直接卡死。这是实测踩出来的坑。
+   ========================================================================== */
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.getElementById('clock').classList.add('no-flip');
+  // 只重写 clock 里的牌视图的时长（data-style 是库的公开配置入口）
+  document.querySelectorAll('#clock span[data-view]').forEach((el) => {
+    el.dataset.style = 'flip-duration:1; rounded:panels';
+  });
+}
+
+/* 库是 defer 加载的，等它就绪再解析 .tick 元素。
+   本行脚本在解析期同步执行、defer 脚本要等解析完才跑，
+   所以这里 Tick 通常还不存在——挂 DOMContentLoaded，
+   库保证在 DOMContentLoaded 之前执行完毕，届时再 parse 正好接上。 */
+const initClock = () => { if (window.Tick) Tick.DOM.parse(document.body); };
+if (window.Tick) initClock();
+else window.addEventListener('DOMContentLoaded', initClock);
+
+/* ==========================================================================
+   Task 5 · 里程碑 / 相恋月数 / 异地恋
+   每秒与时钟同一边沿更新，但只在文本真的变化时才写 DOM（setText 比 textContent
+   多一次比较，省掉的是每秒钟无谓的样式失效与重绘）。进度条同理：百分比不变就不动 width。
+   ========================================================================== */
+const byId = (id) => document.getElementById(id);
+const ui = {
+  months: byId('loveMonths'),
+  msName: byId('msName'), msLeft: byId('msLeft'), msStory: byId('msStory'),
+  msFill: byId('msFill'), msFrom: byId('msFrom'), msTo: byId('msTo'),
+  ldrCap: byId('ldrCap'), ldrBox: byId('ldrBox'),
+  ldrForm: byId('ldrForm'), ldrCityA: byId('ldrCityA'), ldrCityB: byId('ldrCityB'),
+  ldrDate: byId('ldrDate'), ldrSum: byId('ldrSum'),
+  ldrRoute: byId('ldrRoute'), ldrCount: byId('ldrCount'), ldrEdit: byId('ldrEdit')
+};
+
+/* 只在真的变化时写入：同一秒内天数/倒计时都不会变，这层比较把「每秒一次读写」
+   降成「变化时才读写」。 */
+const setText = (node, text) => {
+  if (node && node.textContent !== text) node.textContent = text;
+};
+
+const renderMonths = (now) => {
+  const { months, extraDays } = loveMonths(CONFIG.startDate, now);
+  return `${months} 个月` + (extraDays ? ` · 另加 ${extraDays} 天` : '');
+};
+
+const renderMilestones = (now) => {
+  const m = nextMilestone(CONFIG.milestones, CONFIG.startDate, now);
+  if (!m) {
+    // 全部达成：进度条拉满，文案说明状态
+    setText(ui.msName, '所有里程碑都达成啦');
+    setText(ui.msLeft, '');
+    setText(ui.msStory, '');
+    ui.msFill.style.width = '100%';
+    return;
+  }
+  setText(ui.msName, m.name);
+  setText(ui.msStory, m.story);
+  setText(ui.msLeft, `还差 ${m.daysLeft} 天`);
+  // 进出文本标出这一段的起点与终点，让 percent 有语境可读
+  const sorted = CONFIG.milestones.slice().sort((a, b) => a.days - b.days);
+  const idx = sorted.findIndex((ms) => ms.name === m.name);
+  setText(ui.msFrom, idx > 0 ? sorted[idx - 1].name : '开始那天');
+  setText(ui.msTo, m.name);
+  const pct = `${m.percent}%`;
+  if (ui.msFill.style.width !== pct) ui.msFill.style.width = pct;
+};
+
+const renderLdr = (now) => {
+  // 只有摘要可见时才刷倒计时（关闭/表单态不渲染倒计时文本）
+  if (ui.ldrSum && !ui.ldrSum.hidden && ldrState.on && ldrState.meetDate) {
+    const c = countdownTo(ldrState.meetDate, now);
+    setText(ui.ldrCount, c ? `见面倒计时 ${c.days} 天 ${c.hours} 小时` : '见面日已过，去编辑更新一下吧');
+  }
+};
+
+/* ==========================================================================
+   Task 5 · 异地恋胶囊开关（重做版）
+   单键 love.ldr 存 JSON：{ on, cityA, cityB, meetDate }，读写原子，不可能出现
+   "开关开了但城市没存"的中间态。脏值处理照 getSkin 的白名单/兜底模式：
+     · love.ldr 为 null / 非法 JSON / 缺字段 / 类型不对 / 日期不可解析 / 超长，
+       任一不合格 → 整体回落安全默认（关），绝不抛异常；
+     · localStorage 抛异常 → 退回内存变量，本次会话内开关与数据照常工作。
+   距离走 Open-Meteo 地理编码 + Haversine（和天气同源，不加新依赖、不要 API key）：
+     · 提交后先渲染城市名与倒计时，地理编码在后台异步跑，绝不阻塞提交；
+     · 取不到就静默降级：只显示两个城市、不显距离，不报错、不留空白占位。
+   ========================================================================== */
+let ldrMemory = { ...LDR_DEFAULT };   // 存储不可用时的内存兜底
+const readLdrRaw = () => {
+  try {
+    const saved = localStorage.getItem('love.ldr');
+    return saved == null ? null : JSON.parse(saved);
+  } catch (_) { return null; }
+};
+const writeLdr = (state) => {
+  ldrMemory = state;
+  try { localStorage.setItem('love.ldr', JSON.stringify(state)); } catch (_) { /* 忽略：本次会话仍可用 */ }
+};
+const getLdr = () => {
+  const raw = readLdrRaw();
+  if (raw !== null) return sanitizeLdr(raw);   // 存过就跑白名单（脏值 → 安全默认关）
+  return sanitizeLdr(ldrMemory);               // 读不到/被禁用才回落内存
+};
+
+// Open-Meteo 地理编码：和天气同源，免 API key、开放 CORS。取不到一律返回 null。
+async function geocodeCity(name) {
+  const url = 'https://geocoding-api.open-meteo.com/v1/search?name='
+    + encodeURIComponent(name) + '&count=1&language=zh&format=json';
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
+    if (!r.ok) return null;
+    const j = await r.json();
+    const hit = j && Array.isArray(j.results) && j.results[0];
+    if (!hit || typeof hit.latitude !== 'number' || typeof hit.longitude !== 'number') return null;
+    return { lat: hit.latitude, lng: hit.longitude, name: typeof hit.name === 'string' ? hit.name : '' };
+  } catch (_) { return null; }
+  finally { clearTimeout(timer); }
+}
+
+// 城市 B 坐标的去重封装：同一个城市只发一次地理编码请求，成功后缓存到 ldrCoordsB。
+// 天气和距离都从这一个口子拿坐标，不会对同一城市发两遍请求。
+const ensureCityBCoords = () => {
+  const name = (ldrState.on && ldrState.cityB) ? ldrState.cityB : '';
+  if (!name) return Promise.resolve(null);
+  if (ldrCoordsB) return Promise.resolve(ldrCoordsB);
+  if (!ldrGeocodeBP || ldrGeocodeBName !== name) {
+    ldrGeocodeBName = name;
+    ldrGeocodeBP = geocodeCity(name).then((c) => { ldrCoordsB = c; return c; });
+  }
+  return ldrGeocodeBP;
+};
+
+let ldrState = getLdr();
+let ldrDistKm = null;                 // 距离（km），地理编码成功后补上
+let ldrCoordsB = null;                // 用户城市 B 的坐标（天气也吃它）
+let ldrGeocodeBName = '';             // 城市 B 地理编码的去重：同一城市只发一次请求
+let ldrGeocodeBP = null;
+
+// 页面与分享卡共用的异地恋一行。距离默认【不显示】（CONFIG.ldr.showDistance 为 false）：
+// Open-Meteo 地理编码国内访问不稳定、有调用量限制，没人能保证算得出来；
+// 与其让用户看到一个时有时无的数字，不如默认只写两个城市。
+// 开关打开且真的算出距离时才拼距离；没算出来就只写两个城市 —— 不撒谎、不留空位。
+const formatLdrLine = () => {
+  const { cityA, cityB } = ldrState;
+  if (!cityA && !cityB) return '';
+  if (CONFIG.ldr.showDistance && cityA && cityB && ldrDistKm != null) {
+    return `${cityA} — ${Math.round(ldrDistKm)} km — ${cityB}`;
+  }
+  if (cityA && cityB) return `${cityA} — ${cityB}`;
+  return cityA || cityB;
+};
+
+const ldrFilled = () => !!(ldrState.on && ldrState.cityA && ldrState.cityB && ldrState.meetDate);
+
+// 盒子里二选一：没填过 → 表单；填过 → 摘要
+const renderLdrBox = () => {
+  const filled = ldrFilled();
+  ui.ldrForm.hidden = filled;
+  ui.ldrSum.hidden = !filled;
+  if (filled) {
+    setText(ui.ldrRoute, formatLdrLine());
+    renderLdr(new Date());
+  }
+};
+
+const applyLdrSwitch = (on) => {
+  ldrState.on = on;
+  ui.ldrCap.setAttribute('aria-checked', on ? 'true' : 'false');
+  ui.ldrBox.hidden = !on;
+  renderLdrBox();
+  if (on && !ui.ldrForm.hidden) {
+    setTimeout(() => { try { ui.ldrCityA.focus(); } catch (_) { /* 焦点拿不到不致命 */ } }, 0);
+  }
+};
+
+ui.ldrCap.addEventListener('click', () => {
+  const next = !ldrState.on;
+  writeLdr({ ...ldrState, on: next });   // 先落盘再渲染：即便渲染抛错，选择也已保存
+  applyLdrSwitch(next);
+});
+
+ui.ldrForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const cityA = ui.ldrCityA.value.trim();
+  const cityB = ui.ldrCityB.value.trim();
+  const meetDate = ui.ldrDate.value;
+  // 原生 required 已拦空值；这里再兜一道格式校验，不合格绝不进入已填写态
+  if (!cityA || !cityB || !/^\d{4}-\d{2}-\d{2}$/.test(meetDate) || isNaN(parseLocalDate(meetDate).getTime())) return;
+  const next = sanitizeLdr({ on: true, cityA, cityB, meetDate });
+  writeLdr(next);                          // ① 立刻写 localStorage
+  ldrState = next;
+  ldrDistKm = null; ldrCoordsB = null; ldrGeocodeBP = null; ldrGeocodeBName = '';
+  renderLdrBox();                          // ② 立刻同步渲染城市名 + 倒计时（距离待补）
+  refreshGeocodeDistance();                // ③ 后台地理编码，绝不让提交看起来卡住
+});
+
+ui.ldrEdit.addEventListener('click', () => {
+  ui.ldrCityA.value = ldrState.cityA;
+  ui.ldrCityB.value = ldrState.cityB;
+  ui.ldrDate.value = ldrState.meetDate;
+  ui.ldrForm.hidden = false;
+  ui.ldrSum.hidden = true;
+  try { ui.ldrCityA.focus(); } catch (_) { /* 同上，不致命 */ }
+});
+
+// 两个城市一起地理编码；城市 B 的坐标顺带给天气用。结果如与当前状态对不上（用户
+// 在异步期间又编辑过）就整包丢弃，绝不把过期数据画到页面上。
+async function refreshGeocodeDistance() {
+  const wantA = (ldrState.on && ldrState.cityA) ? ldrState.cityA : '';
+  const wantB = (ldrState.on && ldrState.cityB) ? ldrState.cityB : '';
+  if (!wantA || !wantB) return;
+
+  // 距离默认关：城市 B 的坐标天气还要用，所以照常取；但不地理编码 A、不算 Haversine ——
+  // 少发一次请求，也避免国内环境下白等这个 5s 超时。
+  if (!CONFIG.ldr.showDistance) {
+    const cb = await ensureCityBCoords();
+    if (!ldrState.on || ldrState.cityB !== wantB) return;
+    if (cb) { ldrCoordsB = cb; loadWeather(); }
+    return;
+  }
+
+  const [ra, rb] = await Promise.allSettled([geocodeCity(wantA), ensureCityBCoords()]);
+  if (!ldrState.on || ldrState.cityA !== wantA || ldrState.cityB !== wantB) return;
+  const ca = ra.status === 'fulfilled' ? ra.value : null;
+  const cb = rb.status === 'fulfilled' ? rb.value : null;
+  if (cb) { ldrCoordsB = cb; loadWeather(); }   // 天气要用户城市 B 的真实坐标
+  if (ca && cb) {
+    ldrDistKm = haversineKm(ca.lat, ca.lng, cb.lat, cb.lng);
+    setText(ui.ldrRoute, formatLdrLine());      // 补上距离，覆盖掉"只有两个城市"的版本
+  }
+}
+
+// 启动即按已保存状态复原（默认关：区块完全不渲染，只剩胶囊开关）
+applyLdrSwitch(ldrState.on);
+if (ldrFilled()) refreshGeocodeDistance();      // 有已填数据就后台补距离 + 校正天气坐标
+
+/* ==========================================================================
+   Task 8 · 音乐（恢复 V1 功能）
+   浏览器一律禁止"有声自动播放"，所以策略是：
+     · 默认静音 + preload=none，页面加载不被音频下载拖慢；
+     · 给一个按钮，用户自己点开出声（这才是浏览器认可的手势）；
+     · 音频文件不存在时 error 事件直接把按钮藏掉 —— 不留坏图标、不留空按钮，
+       控制台也不会因此冒出未捕获异常（error 事件本身就是通知，不是异常）。
+   ========================================================================== */
+const bgm = document.getElementById('bgm');
+const musicBtn = document.getElementById('musicBtn');
+bgm.volume = 0.35;
+
+bgm.addEventListener('error', () => { musicBtn.hidden = true; });
+// 自动播放被浏览器拦下时忽略：按钮仍然可用，用户点了就能播
+bgm.play().catch(() => {});
+
+musicBtn.addEventListener('click', () => {
+  bgm.muted = !bgm.muted;
+  // 静音 ♪ / 有声 ♫，图形本身就是状态，不必再读一遍 DOM
+  musicBtn.textContent = bgm.muted ? '♪' : '♫';
+});
+
+/* ==========================================================================
+   Task 7 · 天气（恢复 V1 功能）
+   走 Open-Meteo：免 API key、开放 CORS。经纬度用【用户填的城市 B】的地理编码结果，
+   用户没填过时回落 CONFIG.ldr 里的坐标（CONFIG.ldr 留作兜底默认值，不删）。
+   三条纪律：
+     1) 只有一次请求，不进每秒循环；
+     2) 3 秒超时 + r.ok 校验 + try/catch 兜底，断网/超时/异常一律静默隐藏天气条，
+        主页面完全不受影响；用户城市取不到坐标时同样静默隐藏——绝不用别城的
+        天气冒充（"拿不到就 hidden"的既有纪律）；
+     3) 结果写 sessionStorage 缓存（不是 localStorage），且缓存带坐标校验：
+        坐标一变（用户改了城市）就当作没缓存，防止显示别城的旧天气。
+   ========================================================================== */
+const WEATHER_TTL_MS = 30 * 60 * 1000;   // 缓存半小时，够一次访问期不再打扰
+
+// 天气目标：用户填过城市 B → 等它的地理编码坐标；没填过 → CONFIG.ldr 兜底坐标。
+// 用户填了但取不到坐标 → 返回 null（调用方静默隐藏天气条）。
+async function resolveWeatherTarget() {
+  const hasUser = !!(ldrState.on && ldrState.cityB);
+  if (!hasUser) {
+    return { lat: CONFIG.ldr.latB, lng: CONFIG.ldr.lngB, city: CONFIG.ldr.cityB };
+  }
+  const c = await ensureCityBCoords();
+  if (!c) return null;
+  return { lat: c.lat, lng: c.lng, city: ldrState.cityB };
+}
+
+async function fetchWeather(lat, lng) {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}`
+    + `&current=temperature_2m,weather_code&timezone=Asia%2FShanghai`;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
+    if (!r.ok) throw new Error(`weather ${r.status}`);
+    return await r.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadWeather() {
+  const bar = document.getElementById('weatherBar');
+  try {
+    const target = await resolveWeatherTarget();
+    if (!target) { bar.hidden = true; return; }
+    let data = null;
+    try {
+      const cached = sessionStorage.getItem('love.weather');
+      if (cached) {
+        const pkg = JSON.parse(cached);
+        const hit = pkg && Date.now() - pkg.at < WEATHER_TTL_MS
+          && pkg.lat === target.lat && pkg.lng === target.lng;
+        if (hit) data = pkg.data;
+      }
+    } catch (_) { /* 缓存读失败就当没缓存 */ }
+
+    if (!data) {
+      data = await fetchWeather(target.lat, target.lng);
+      try {
+        sessionStorage.setItem('love.weather', JSON.stringify({ at: Date.now(), lat: target.lat, lng: target.lng, data }));
+      } catch (_) { /* 存不进去不致命 */ }
+    }
+
+    const cur = data && data.current;
+    // 上游字段缺失也当失败处理，显示一个"半截天气"比不显示更糟
+    if (!cur || typeof cur.temperature_2m !== 'number' || typeof cur.weather_code !== 'number') {
+      bar.hidden = true;
+      return;
+    }
+    const w = weatherText(cur.weather_code);
+    bar.textContent = `${target.city} ${w.icon} ${w.text} ${Math.round(cur.temperature_2m)}°`;
+    bar.hidden = false;
+  } catch (_) {
+    bar.hidden = true;   // 断网 / 超时 / 未知 code 一律静默降级
+  }
+}
+
+/* ==========================================================================
+   Task 6 · 花瓣（强：单 canvas 55 片）+ 点击爱心
+   旧版用上百个带 filter:drop-shadow 的 DOM 元素，每秒都在重排。
+   这里改成 1 个 canvas + 55 个纯数据粒子，粒子只是画椭圆，没有滤镜。
+   物理是 @logic 里的纯函数（可单测），这里只负责取色和画。
+   ========================================================================== */
+const petalCanvas = document.getElementById('petals');
+const petalCtx = petalCanvas.getContext('2d');
+const hearts = document.getElementById('hearts');
+let petals = [];
+let petalRaf = 0;
+let petalLast = 0;
+let petalDpr = 1;      // resizePetals 里定，帧循环只读不再算
+/* petalFill 声明在脚本最顶部 —— Task 3 的 setSkin 会在页面加载时提前写它 */
+
+/* 读 --petal 取色：换皮肤时花瓣颜色跟着变（canvas 里的颜色无法靠 CSS 过渡）。
+   只在【换肤按钮】和 resize 时调用 —— 每帧 getComputedStyle 会强制重算样式，
+   那是 60 次/秒的无谓开销（实测去掉后每帧 getComputedStyle 调用 1 -> 0）。
+   写成 function 声明而不是 const 箭头：Task 3 的 setSkin() 会提前调用它，
+   只有提升的函数声明能被更早的代码安全引用。 */
+function refreshPetalColor() {
+  petalFill = getComputedStyle(document.documentElement).getPropertyValue('--petal').trim() || '#e6a1b8';
+  const hex = petalFill.replace('#', '');
+  if (/^[0-9a-f]{6}$/i.test(hex)) {
+    petalShade = {
+      r: parseInt(hex.slice(0, 2), 16),
+      g: parseInt(hex.slice(2, 4), 16),
+      b: parseInt(hex.slice(4, 6), 16)
+    };
+  }
+  petalGrads.clear();   // 换色了，按旧色缓存的渐变全部作废
+}
+
+const resizePetals = () => {
+  // 高分屏不糊，但上限 2 省算力
+  petalDpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = innerWidth;
+  const h = innerHeight;
+  petalCanvas.width = w * petalDpr;
+  petalCanvas.height = h * petalDpr;
+  petalCanvas.style.width = `${w}px`;
+  petalCanvas.style.height = `${h}px`;
+  petalCtx.setTransform(petalDpr, 0, 0, petalDpr, 0, 0);
+  refreshPetalColor();
+  // 换屏幕尺寸/窄宽档时重建整组花瓣，数量随宽度切换
+  const count = w < 600 ? PETAL_COUNT_NARROW : PETAL_COUNT_DESKTOP;
+  petals = Array.from({ length: count }, () => respawnPetal(w, h));
+  pageRect = null;   // 纸的位置变了，下一帧重新量
+};
+
+/* 重生一片花瓣。y 的错开带要小：可见区高度是 h，而一片花瓣从进入视野到落出
+   底部要 20 多秒。实测把 y 铺满整个 h 时，大半时间花瓣停在屏幕上方、密度掉到
+   看不见（平均覆盖率 ~10k -> ~6.8k）；铺得太窄又会整批一起飘进来。
+   取 0.15h：既错开入场，又几乎总在视野里。 */
+function respawnPetal(w, h) {
+  const p = makePetal(Math.random, w, h);
+  return { ...p, y: -20 - Math.random() * h * 0.15 };
+}
+
+/* 花瓣形状：尖端朝上、底部圆润的一片，不是一个椭圆点。
+   3D 感来自四层叠加：
+     1) 双轴翻滚 —— flip(yaw) 决定看到的宽度，pitch 决定高度，两个一起转才是"翻着落"，
+        只做 scaleX 会像一张纸在扇自己；
+     2) 凹面着色 —— 沿宽度方向做渐变，中间本色、两侧按受光提亮/压暗；
+     3) 左右不对称 —— 真实的瓣不是镜像的；
+     4) 落在纸上时投一个右下偏的软影。
+
+   用 save/restore 而不是 setTransform(1,0,0,1,0,0) 复位：
+   后者会把 petalFrame 设好的 DPR 变换一起抹掉，而 clearRect 又在设变换之前跑 ——
+   于是每帧只擦掉左上角 1/4，旧帧花瓣全糊在画布上，最终积成一条条条纹。 */
+/* 花瓣的明暗：沿宽度方向的线性渐变。中间是本色，两侧按受光程度分别提亮/压暗 ——
+   这是"凹面"的着色方式；硬边分面会像折纸，只有渐变才像有厚度的花瓣。
+   渐变按 (尺寸, 受光量化值) 缓存：每帧给 55 片各建一个对象会让 GC 抖。 */
+const mixPetal = (k) => {                 // k>0 提亮，k<0 压暗
+  const t = Math.min(Math.abs(k), 1);
+  const to = k > 0 ? 255 : 0;
+  const f = (c) => Math.round(c + (to - c) * t);
+  return `rgb(${f(petalShade.r)},${f(petalShade.g)},${f(petalShade.b)})`;
+};
+
+/* facing = 可见面大小（正面 1、侧立 0）。明暗强度跟着它走：
+   正面时才看得见整张凹面，侧立成一条线时本来就没有明暗可言。
+   bias 是连续的光照倾向（-1…1），不是 ±1 的硬翻转 ——
+   用 sign 的话，花瓣转到 45° 时明暗会整片瞬间翻边，看着像闪了一下。 */
+const petalGradient = (s, facing, bias) => {
+  const q = Math.round(facing * 3);       // 量化到 4 档，缓存才命中
+  const bq = Math.round(bias * 4) / 4;    // 量化到 9 档（0.25 一档，太粗会明显掉对比）
+  const key = `${Math.round(s)}|${q}|${bq}`;
+  const hit = petalGrads.get(key);
+  if (hit) return hit;
+  const edge = (q / 3) * 0.5;
+  /* 渐变跨度取 ±0.8s：花瓣最宽处就在这里，这样两侧边缘才真的吃到最深/最亮那一档。
+     取 ±0.95s 的话边缘够不到端点，明暗看起来会平掉一半。 */
+  const g = petalCtx.createLinearGradient(-s * 0.8, 0, s * 0.8, 0);
+  g.addColorStop(0, mixPetal(-bq * edge));
+  g.addColorStop(0.5, petalFill);
+  g.addColorStop(1, mixPetal(bq * edge));
+  petalGrads.set(key, g);
+  return g;
+};
+
+/* 单片花瓣的路径。wx 是横向缩放：整朵花要用更窄的花瓣，否则相邻的边会连成锯齿。
+   抽成顶层函数而不是 drawPetal 里的闭包 —— 90 片 × 60fps 每秒新建 5400 个闭包是白扔的。 */
+const petalPath = (ctx, radius, skew, wx = 1) => {
+  ctx.beginPath();
+  ctx.moveTo(0, -radius);
+  ctx.bezierCurveTo(
+    radius * 0.95 * wx * skew, -radius * 0.5,
+    radius * 0.7 * wx * skew, radius * 0.78, 0, radius * 0.95);
+  ctx.bezierCurveTo(
+    -radius * 0.7 * wx / skew, radius * 0.78,
+    -radius * 0.95 * wx / skew, -radius * 0.5, 0, -radius);
+};
+
+const drawPetal = (p, onPaper) => {
+  const s = p.size;
+  const yaw = Math.cos(p.flip || 0);       // 1 正面 … 0 侧立 … -1 背面
+  const pitch = Math.cos(p.pitch || 0);
+  const facing = Math.abs(yaw);
+  /* 光固定从左上 (-1,-1) 打下来。把花瓣长轴在屏幕上的朝向投影到光的方向上，
+     得到连续的 -1…1 光照倾向；翻到背面时局部 X 被镜像，倾向也要取反。 */
+  const bias = Math.max(-1, Math.min(1,
+    -(Math.cos(p.rot) + Math.sin(p.rot)) * (yaw < 0 ? -1 : 1)));
+  const a = p.alpha * (p.rest > 0 ? Math.min(1, p.rest / PETAL_FADE) : 1);
+
+  petalCtx.save();
+  petalCtx.translate(p.x, p.y);
+  petalCtx.rotate(p.rot);
+  petalCtx.scale(Math.abs(yaw) * 0.88 + 0.12, Math.abs(pitch) * 0.78 + 0.22);
+  if (yaw < 0) petalCtx.scale(-1, 1);      // 翻到背面：镜像
+
+  /* 落在纸上的投影：光从左上来，影子朝右下偏。
+     两层同心椭圆伪造软边（canvas 的 shadowBlur 在逐帧 60fps 下太贵）。
+     只在纸的矩形内画 —— 悬在空中的花瓣不该在纸上留影子。 */
+  if (onPaper) {
+    const contact = p.rest > 0;
+    const ox = contact ? 0.8 : 1.5;
+    const oy = contact ? 1.1 : 2.0;
+    petalCtx.save();
+    petalCtx.fillStyle = 'rgba(0,0,0,.55)';
+    /* 半径贴着花瓣实际宽度（最宽约 0.8s）：再大就成了一圈灰晕，不像影子 */
+    petalCtx.globalAlpha = a * 0.1;
+    petalCtx.beginPath();
+    petalCtx.ellipse(ox, oy, s * 0.92, s * 0.52, 0, 0, Math.PI * 2);
+    petalCtx.fill();
+    petalCtx.globalAlpha = a * 0.18;
+    petalCtx.beginPath();
+    petalCtx.ellipse(ox, oy, s * 0.7, s * 0.38, 0, 0, Math.PI * 2);
+    petalCtx.fill();
+    petalCtx.restore();
+  }
+
+  /* 不对称：左右两边的控制点用 skew 拉开一点，花瓣才不是一枚规整的叶片 */
+  const skew = p.skew || 1;
+
+  petalCtx.globalAlpha = a;
+  if (p.bloom) {
+    /* 整朵小花：五瓣绕中心排开。
+       花瓣用椭圆（圆头）而不是单片那条尖头贝塞尔 —— 尖头排一圈就是一枚锯齿星。
+       中心离花心 0.58pr、半宽 0.40pr，五瓣之间刚好留一道细缝。 */
+    const pr = s * 0.5;
+    for (let k = 0; k < 5; k++) {
+      petalCtx.save();
+      petalCtx.rotate(p.rot + (k * Math.PI * 2) / 5);
+      petalCtx.beginPath();
+      petalCtx.ellipse(0, -pr * 0.58, pr * 0.4, pr * 0.6, 0, 0, Math.PI * 2);
+      petalCtx.fillStyle = petalGradient(pr, facing, bias);
+      petalCtx.fill();
+      petalCtx.restore();
+    }
+    petalCtx.fillStyle = mixPetal(0.4);
+    petalCtx.beginPath();
+    petalCtx.arc(0, 0, pr * 0.26, 0, Math.PI * 2);
+    petalCtx.fill();
+  } else {
+    petalPath(petalCtx, s, skew);
+    petalCtx.fillStyle = petalGradient(s, facing, bias);
+    petalCtx.fill();
+  }
+
+  petalCtx.restore();
+};
+
+const PETAL_FADE = 1.6;      // 停够之后淡出的时长
+const PETAL_REST_MAX = 6;    // 同时躺在纸上的上限（再多就盖住字了）
+
+/* 信笺在视口里的矩形。滚动/改窗口时更新 —— 花瓣要靠它判断"是否压到了纸上"。 */
+let pageRect = null;
+const measurePage = (releaseResting) => {
+  const el = document.querySelector('.page');
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  pageRect = { x: r.left, y: r.top, w: r.width, h: r.height };
+  /* 滚动之后视口坐标整体变了，躺着的那几片会悬在半空 —— 放它们继续落 */
+  if (releaseResting) petals.forEach((q) => { if (q.rest > 0) q.rest = 0.0001; });
+};
+
+const petalFrame = (ts) => {
+  if (petalLast === 0) petalLast = ts;
+  const dt = Math.min((ts - petalLast) / 1000, 0.05);   // 夹住 dt：切标签页回来不会瞬移
+  petalLast = ts;
+  const w = innerWidth;
+  const h = innerHeight;
+  // 风是整体缓慢变化的正弦，制造左右飘的层次
+  const wind = Math.sin(ts / 3000) * 1.2;
+
+  if (!pageRect) measurePage(false);
+  // 先数一遍躺着的，控制总数
+  let resting = 0;
+  for (let i = 0; i < petals.length; i++) if (petals[i].rest > 0) resting++;
+
+  // 顺序：先确保 DPR 变换在位，再擦整块画布——否则 2x 屏只擦掉 1/4，花瓣拉出残影
+  petalCtx.setTransform(petalDpr, 0, 0, petalDpr, 0, 0);
+  petalCtx.clearRect(0, 0, w, h);
+  petalCtx.fillStyle = petalFill;
+
+  for (let i = 0; i < petals.length; i++) {
+    let p = petals[i];
+
+    // 躺在纸上的：不再受风与重力，只走倒计时
+    if (p.rest > 0) {
+      p = { ...p, rest: p.rest - dt };
+      if (p.rest <= 0) { petals[i] = respawnPetal(w, h); continue; }
+      petals[i] = p;
+      drawPetal(p, true);
+      continue;
+    }
+
+    p = stepPetal(p, dt, wind);
+    if (shouldRespawn(p, h)) { petals[i] = respawnPetal(w, h); continue; }
+
+    /* 进入纸面时只掷一次骰子。每帧都掷的话，55 片花瓣会在半秒内全躺下。 */
+    if (!p.tried && pageRect
+        && p.y > pageRect.y + 20 && p.y < pageRect.y + pageRect.h - 28
+        && p.x > pageRect.x + 10 && p.x < pageRect.x + pageRect.w - 10) {
+      p = { ...p, tried: true };
+      if (resting < PETAL_REST_MAX && Math.random() < 0.45) {
+        // 停在落点：速度清零，并把它摊平 —— 躺着的花瓣是正面朝上，不该是个侧立的薄片
+        p = {
+          ...p, rest: 3.5 + Math.random() * 5, vx: 0, vy: 0,
+          flip: (Math.random() - 0.5) * 0.8,
+          pitch: (Math.random() - 0.5) * 0.8
+        };
+        resting++;
+      }
+    }
+
+    petals[i] = p;
+    drawPetal(p, pageRect
+      && p.x > pageRect.x && p.x < pageRect.x + pageRect.w
+      && p.y > pageRect.y && p.y < pageRect.y + pageRect.h);
+  }
+  petalRaf = requestAnimationFrame(petalFrame);
+};
+
+const startPetals = () => { if (!petalRaf) { petalLast = 0; petalRaf = requestAnimationFrame(petalFrame); } };
+const stopPetals = () => { if (petalRaf) { cancelAnimationFrame(petalRaf); petalRaf = 0; } };
+
+resizePetals();
+startPetals();
+window.addEventListener('resize', resizePetals);
+/* 滚动会让"纸在哪"失效：重量一次，并放掉正躺着的花瓣（否则它们悬在半空） */
+window.addEventListener('scroll', () => measurePage(true), { passive: true });
+
+/* 切到后台就停：省电，也避免堆出一堆 dt 让花瓣瞬移。
+   与时钟的 visibilitychange 是同一套思路（用户明确提过掉帧/耗电问题）。 */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopPetals(); else startPetals();
+});
+
+/* 点击出 ♥：独立覆盖层，pointer-events:none，绝不挡页面交互 */
+document.addEventListener('click', (e) => {
+  const heart = document.createElement('span');
+  heart.className = 'heart';
+  heart.textContent = '♥';
+  heart.style.left = `${e.clientX - 9}px`;
+  heart.style.top = `${e.clientY - 9}px`;
+  hearts.appendChild(heart);
+  setTimeout(() => heart.remove(), 1200);
+});
+
+/* ==========================================================================
+   Task 9 · 分享卡 + 二维码（弹窗第一次打开时才加载二维码库）
+   分享卡是【画】出来的，不是截图：把当前天数/时间/主题色直接画进 canvas，
+   所以页面显示的数值和分享出去的永远一致。
+   ========================================================================== */
+const SHARE_W = 750, SHARE_H = 1000;
+const shareModal = document.getElementById('shareModal');
+const shareBtn = document.getElementById('shareBtn');
+const shareClose = document.getElementById('shareClose');
+
+/* 用当前皮肤的 CSS 变量取色：分享卡跟着用户选中的皮肤一起变 */
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+/* 取 qrcodejs 渲染在离屏容器里的可绘制源。
+   qrcodejs 的 draw() 会把画好的 <canvas> 设成 display:none，再塞一张同内容的
+   data-URI <img> 上去（它真正展示的是 img）。所以优先取已解码的 img，
+   取不到再退回 canvas —— 两种实现都能画出二维码，且不依赖库把哪张藏起来。
+   库还没加载完、加载失败、容器不存在 → 一律返回 null，调用方跳过二维码那一块。 */
+function qrSourceEl() {
+  const box = document.getElementById('qrCanvas');
+  if (!box) return null;
+  const img = box.querySelector('img');
+  if (img && img.complete && img.naturalWidth > 0) return img;
+  return box.querySelector('canvas') || img || null;
+}
+
+function drawShareCard(now) {
+  const c = document.getElementById('shareCanvas');
+  const g = c.getContext('2d');
+  const p = elapsedParts(CONFIG.startDate, now);
+  const { months, extraDays } = loveMonths(CONFIG.startDate, now);
+
+  const fg = cssVar('--fg') || '#222';
+  const hair = cssVar('--hair') || 'rgba(0,0,0,.15)';
+  const acc = cssVar('--acc') || '#c2185b';
+  /* 与页面同一套两字重分工：字（题头/标题/说明）走楷体，数字走无衬线。
+     分享出去的图得和页面是一封信，不能是另一套设计。 */
+  const serif = '"Kaiti SC", KaiTi, STKaiti, "Songti SC", SimSun, Georgia, serif';
+  const sans = 'system-ui, sans-serif';
+  const mid = SHARE_W / 2;
+
+  g.fillStyle = cssVar('--card') || '#fff';
+  g.fillRect(0, 0, SHARE_W, SHARE_H);
+
+  /* 题头：一条细线，正中一枚菱形 —— 页面 .ornament 的放大版 */
+  g.fillStyle = hair;
+  g.fillRect(64, 96, mid - 64 - 26, 1);
+  g.fillRect(mid + 26, 96, mid - 64 - 26, 1);
+  g.save();
+  g.translate(mid, 96);
+  g.rotate(Math.PI / 4);
+  g.strokeStyle = acc;
+  g.lineWidth = 2;
+  g.strokeRect(-6, -6, 12, 12);
+  g.restore();
+
+  g.textAlign = 'center';
+  g.fillStyle = fg;
+  g.font = `400 32px ${serif}`;
+  g.fillText(`始于 ${formatLetterDate(CONFIG.startDate)}`, mid, 148);
+
+  g.font = `700 58px ${serif}`;
+  g.fillStyle = acc;
+  g.fillText(`${CONFIG.names[0]} ♥ ${CONFIG.names[1]}`, mid, 245);
+
+  // 天数用无衬线：与页面翻牌上的数字同一套字形，也和上下文的楷体拉开层次
+  g.font = `700 240px ${sans}`;
+  g.fillStyle = fg;
+  g.fillText(String(p.days), mid, 490);
+
+  g.font = `400 44px ${serif}`;
+  g.fillText('天', mid, 575);
+
+  g.font = `400 32px ${sans}`;
+  g.fillText(`${p.hours} 时 ${p.minutes} 分 ${p.seconds} 秒`, mid, 645);
+
+  g.font = `400 32px ${serif}`;
+  g.fillText(`相恋 ${months} 个月${extraDays ? ` · 另加 ${extraDays} 天` : ''}`, mid, 703);
+
+  /* 城市那行只在用户真的填过异地恋时才画。
+     没填过时页面上什么都不显示，卡片上画 CONFIG 里的默认城市就等于编造 ——
+     旧版这里硬写死 `cityA — distanceKm km — cityB`，而 distanceKm 是个假值，已删除。 */
+  if (ldrFilled()) {
+    g.font = `400 28px ${sans}`;
+    g.fillStyle = fg;
+    g.fillText(formatLdrLine(), mid, 758);
+  }
+
+  /* 二维码落在卡片底部居中，坐在一块白底圆角板上。
+     白底不能省：5 套皮肤的 --card 深浅不定，二维码直接压在背景上会扫不出来。
+     160×160 的源图自带 4 模块静区（qrcodejs 的 margin），外面另加 8px 呼吸。 */
+  const qr = qrSourceEl();
+  if (qr) {
+    const plate = 176, pad = 8, size = 160;
+    const px = (SHARE_W - plate) / 2, py = 790;
+    g.beginPath();
+    if (typeof g.roundRect === 'function') g.roundRect(px, py, plate, plate, 16);
+    else g.rect(px, py, plate, plate);
+    g.fillStyle = '#fff';
+    g.fill();
+    try { g.drawImage(qr, px + pad, py + pad, size, size); }
+    catch (_) { /* 图还没解码完也只是少个二维码，不能让整张卡失败 */ }
+  }
+  return c;
+}
+
+/* 二维码库同样本地托管（vendor/qrcode.min.js），只在第一次打开时插入；
+   拿不到也照样能分享（二维码只是附属） */
+let qrLoaded = false;
+function ensureQr() {
+  // 已经能用了就直接返回；否则才按需插入脚本。
+  // 注意判空方向：这里是"没有 QRCode 才去加载"。
+  // 早先写成 `qrLoaded || !window.QRCode` 是反的 —— 库还没加载时 !window.QRCode 为 true，
+  // 于是立刻 resolve、脚本永远不被插入，二维码一直是空白（浏览器验证时抓到）。
+  if (qrLoaded || window.QRCode) { qrLoaded = true; return Promise.resolve(); }
+  return new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = 'vendor/qrcode.min.js';
+    s.onload = () => { qrLoaded = true; resolve(); };
+    s.onerror = () => resolve();   // 二维码加载失败不阻塞分享
+    document.body.appendChild(s);
+  });
+}
+
+let qrRendered = false;
+
+/* 只在离屏容器里渲染一次：重复打开分享不再往容器里叠第二张画布。 */
+function renderQr() {
+  if (qrRendered || !window.QRCode) return;
+  const box = document.getElementById('qrCanvas');
+  if (!box) return;
+  new window.QRCode(box, {
+    text: location.href, width: 160, height: 160, colorDark: '#000', colorLight: '#fff'
+  });
+  qrRendered = true;
+}
+
+/* 打开弹窗的时序：
+   ① 先画卡 + 开弹窗 —— 点击立刻有反馈，不等 CDN；
+   ② 首次打开才按需加载二维码库；
+   ③ 库到了重绘一次，把二维码合成进卡片。
+   二维码只是附属：库加载失败（onerror → resolve）就保持一张无码的卡，分享照常可用。 */
+async function openShare() {
+  drawShareCard(new Date());
+  shareModal.classList.add('is-open');
+  if (qrRendered) return;
+  await ensureQr();
+  renderQr();
+  drawShareCard(new Date());
+}
+
+const closeShare = () => shareModal.classList.remove('is-open');
+
+shareBtn.addEventListener('click', openShare);
+shareClose.addEventListener('click', closeShare);
+shareModal.addEventListener('click', (e) => { if (e.target === shareModal) closeShare(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeShare(); });
+
+/* 天气与分享是"锦上添花"：页面其余部分不需要等它们。
+   天气失败静默隐藏、二维码失败照样分享，两者都不该拖慢首屏可交互。 */
+loadWeather();
+</script>
+<!-- 翻牌库 @pqina/flip v1.8.4（MIT）与 qrcodejs 1.0.0 都本地托管在 vendor/，
+     不再走 jsDelivr：国内访问该 CDN 常被限速，CSS/JS 晚到会让时钟迟迟不成形。
+     CSS 走 preload + onload 转 stylesheet（不阻塞首屏渲染），noscript 兜一份普通样式表；
+     JS 用 defer，不阻塞解析。运行期唯一的外部请求只剩天气接口。 -->
+<link rel="preload" as="style" href="vendor/flip.min.css"
+      onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="vendor/flip.min.css"></noscript>
+<script defer src="vendor/flip.min.js"></script>
+</body>
+</html>
